@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interdisciplinary CEP projects</title>
+<meta name="claude:search" content="A portal of interdisciplinary complex engineering problem projects and internships for third-year B.Tech students across mechanical, aerospace, civil, computer science, electronics, electrical and science. Students browse a metro-style map of projects, filter by discipline and theme, read full briefs with WP1–WP7 justification, roles, milestones and rubrics, check their own idea against the complex-problem attributes, and register team interest.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#555c66,#a5adb8);--line:light-dark(#e3e5e8,#262b33);--card:light-dark(#fff,#151a21);--soft:light-dark(#f4f5f7,#181d25);
+--ME:#e6261f;--AE:#0a5cff;--CE:#ffb400;--CS:#00a05a;--EC:#8a3ffc;--EE:#00a7c2;--SC:#e0218a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:19px;line-height:1.2}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}section{padding:44px 0;border-top:1px solid var(--line)}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--AE);outline-offset:2px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+pre,.scroll{overflow-x:auto}p{margin:0 0 .8em}.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5.4vw,52px);max-width:16ch}
+.lede{font-size:17px;max-width:62ch;color:var(--mut)}
+.stats{display:flex;gap:22px;flex-wrap:wrap}.stats b{display:block;font-size:34px;line-height:1}.stats span{font-size:13px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.mapbox{border:2px solid var(--ink);border-radius:14px;padding:12px 6px 6px;background:var(--card)}
+#map{display:block;width:100%;min-width:700px;height:400px}
+#map .st{cursor:pointer}#map .st:hover circle,#map .st:focus circle{stroke-width:5}
+.maphint{font-size:13px;color:var(--mut);margin:8px 4px 0}
+</style>
+<header class="w">
+  <div class="top">
+    <div>
+      <h1>Interdisciplinary projects &amp; internships</h1>
+      <p class="lede">Complex engineering problems for 3rd-year B.Tech teams. Each project needs at least three disciplines to solve, meets the WP1–WP7 attributes of a complex engineering problem, and runs as a 14-week semester project or an 8-week internship.</p>
+    </div>
+    <div class="stats"><div><b id="sP">16</b><span>projects</span></div><div><b>7</b><span>disciplines</span></div><div><b id="sT">–</b><span>teams registered</span></div></div>
+  </div>
+  <div class="legend" id="legend" role="group" aria-label="Filter by discipline"></div>
+  <div class="mapbox scroll"><svg id="map" role="img" aria-label="Project network: each coloured line is a discipline, each numbered interchange is a project"></svg></div>
+  <p class="maphint">Each coloured line is a discipline; each numbered interchange is a project that joins those lines. Pick a discipline above to light up its projects, or open any station.</p>
+</header>
+
+<style>
+.cep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.cep{grid-template-columns:minmax(0,1fr)}}
+.wp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wp b{font-size:15px;background:var(--ink);color:var(--bg);border-radius:6px;text-align:center;align-self:start;padding:2px 0}
+.wp div{font-size:15px}.wp i{font-style:normal;font-weight:700}
+.ea{background:var(--soft);border-radius:14px;padding:18px}
+.ea li{margin:0 0 8px}
+</style>
+<section id="what"><div class="w">
+  <h2>What makes it a complex engineering problem</h2>
+  <p class="lede">Washington Accord and NBA define a complex engineering problem by seven attributes. A problem qualifies when it needs in-depth engineering knowledge (WP1) and shows some or all of WP2–WP7. Every project here is designed to hit all seven, and each brief says exactly how.</p>
+  <div class="cep">
+    <div id="wplist"></div>
+    <div class="ea">
+      <h3>Complex engineering activities (EA1–EA5)</h3>
+      <ul>
+        <li><b>EA1 Range of resources:</b> people, money, equipment, materials, information and technologies, often across departments.</li>
+        <li><b>EA2 Level of interaction:</b> resolving significant problems arising from interactions between wide-ranging or conflicting technical, engineering or other issues.</li>
+        <li><b>EA3 Innovation:</b> creative use of engineering principles and research-based knowledge in novel ways.</li>
+        <li><b>EA4 Consequences:</b> significant consequences in a range of contexts, hard to predict and mitigate.</li>
+        <li><b>EA5 Familiarity:</b> going beyond previous experience by applying principles-based approaches.</li>
+      </ul>
+      <h3 style="margin-top:18px">How teams are formed</h3>
+      <p>5–6 students from at least three programmes. One student owns systems integration and the requirements-conflict matrix. A faculty mentor from each discipline signs off their discipline's analysis; an industry or campus stakeholder reviews weeks 2, 7 and 14.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.bar input,.bar select{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px}
+.bar input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.card:hover{border-color:var(--ink)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);font-weight:800;font-size:15px;flex:none}
+.ch{display:flex;gap:10px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff}
+.meta{font-size:13px;color:var(--mut)}
+.empty{padding:30px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--mut)}
+</style>
+<section id="catalogue"><div class="w">
+  <h2>Project catalogue</h2>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search drones, flood, battery, digital twin…" aria-label="Search projects">
+    <select id="fTheme" aria-label="Theme"></select>
+    <select id="fMode" aria-label="Mode"><option value="">Project or internship</option><option value="P">Semester project (14 weeks)</option><option value="I">Internship (8 weeks)</option></select>
+    <button class="chip" id="clr">Clear</button>
+  </div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+.finder{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.finder{grid-template-columns:minmax(0,1fr)}}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.match{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.fit{height:8px;border-radius:4px;background:var(--line);width:120px;overflow:hidden}.fit i{display:block;height:100%;background:var(--CS)}
+.link{background:none;border:0;padding:0;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+</style>
+<section id="team"><div class="w">
+  <h2>Find projects for your team</h2>
+  <div class="finder">
+    <div><p>Tick the programmes your team members come from. Projects are ranked by how many of your disciplines they use and how few they need from outside the team.</p><div class="picks" id="tpick"></div></div>
+    <div id="tres"><p class="mut">Pick at least one discipline.</p></div>
+  </div>
+</div></section>
+
+<style>
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px}
+@media(max-width:820px){.chk{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;grid-template-columns:60px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sl select{border:2px solid var(--line);background:var(--card);border-radius:8px;padding:6px;min-height:44px;font-size:16px}
+.verdict{border-radius:14px;padding:20px;background:var(--soft);border:3px solid var(--ink)}
+.verdict b{font-size:28px;display:block;line-height:1.1;margin-bottom:8px}
+</style>
+<section id="check"><div class="w">
+  <h2>Check your own idea</h2>
+  <p class="lede">Proposing a different project? Rate it honestly against each attribute. Faculty can use the same check when approving proposals.</p>
+  <div class="chk">
+    <div id="sliders"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.rub{width:100%;border-collapse:collapse;font-size:15px}
+.rub th,.rub td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.rub th{font-size:13px;color:var(--mut);font-weight:700}
+.tl{display:grid;gap:6px;margin-top:10px}
+.tr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.tb{position:relative;height:30px;background:var(--soft);border-radius:6px}
+.tb i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--ink);color:var(--bg);font-style:normal;font-size:13px;font-weight:600;padding:5px 8px;white-space:nowrap;overflow:hidden}
+</style>
+<section id="assess"><div class="w">
+  <h2>Common timeline and assessment</h2>
+  <p class="lede">The same plan and rubric apply to every project, so teams from different departments are assessed on one scale. Internships compress the plan into 8 weeks.</p>
+  <h3>14-week semester plan</h3>
+  <div class="tl" id="tl"></div>
+  <h3 style="margin-top:28px">Rubric (100 marks)</h3>
+  <div class="scroll"><table class="rub stack" id="rub"><thead><tr><th>Criterion</th><th>POs</th><th>Marks</th><th>Exemplary</th><th>Developing</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.reg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.reg{grid-template-columns:minmax(0,1fr)}}
+form label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;font-weight:700;min-height:44px}
+.btn2{background:none;border:2px solid var(--ink);border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.msg{font-size:15px;margin-top:10px}
+.cnt{display:grid;grid-template-columns:28px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px;padding:5px 0}
+.cb{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.cb i{display:block;height:100%;background:var(--AE)}
+.list td{font-size:14px}
+</style>
+<section id="register"><div class="w">
+  <h2>Register your team</h2>
+  <div class="reg">
+    <form id="rf">
+      <p class="mut" id="regnote">Connecting…</p>
+      <label for="rTeam">Team name</label><input id="rTeam" maxlength="60" required>
+      <label for="rMembers">Members and programmes</label><textarea id="rMembers" rows="3" maxlength="400" placeholder="e.g. Asha (ME), Rohan (CSE), Divya (CE), Karthik (ECE), Meera (EEE)"></textarea>
+      <label for="rP1">First choice</label><select id="rP1" required></select>
+      <label for="rP2">Second choice</label><select id="rP2"></select>
+      <label for="rMode">Mode</label><select id="rMode"><option value="P">Semester project</option><option value="I">Internship</option><option value="B">Project, then internship extension</option></select>
+      <label for="rNote">Note to mentors</label><input id="rNote" maxlength="200">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="submit" id="rSave">Save registration</button><button class="btn2" type="button" id="rDel" hidden>Withdraw</button></div>
+      <p class="msg" id="rMsg" aria-live="polite"></p>
+    </form>
+    <div>
+      <h3>Interest by project</h3>
+      <p class="mut" style="font-size:14px">First and second choices across registered teams.</p>
+      <div id="counts"></div>
+      <div id="ownerbox" hidden>
+        <h3 style="margin-top:22px">All registrations</h3>
+        <div class="scroll"><table class="rub stack list" id="regs"><thead><tr><th>Team</th><th>Registered by</th><th>1st</th><th>2nd</th><th>Mode</th><th>Members</th></tr></thead><tbody></tbody></table></div>
+        <button class="btn2" id="csv" style="margin-top:12px">Copy as CSV</button> <span class="msg" id="csvMsg"></span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:6px solid var(--ink);padding:26px 0 40px;font-size:14px;color:var(--mut)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20;overflow-y:auto;padding:24px 12px}
+#ov.on{display:block}
+.pd{max-width:980px;margin:0 auto;background:var(--bg);border-radius:16px;border:3px solid var(--ink);overflow:hidden}
+.pdh{padding:22px 22px 14px;border-bottom:1px solid var(--line);position:relative}
+.pdh h2{font-size:clamp(24px,3.6vw,34px);padding-right:50px}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-size:22px;line-height:1}
+.pdb{padding:18px 22px 26px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px}
+@media(max-width:820px){.pdb{grid-template-columns:minmax(0,1fr)}}
+.pdb h3{margin-top:18px}.pdb h3:first-child{margin-top:0}
+.role{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:6px 0;font-size:15px}
+.role span{width:14px;height:14px;border-radius:50%;margin-top:5px}
+.wpr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:6px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.wpr b{background:var(--ink);color:var(--bg);border-radius:5px;text-align:center;font-size:13px;align-self:start;padding:2px 0}
+ul.t{padding-left:18px;margin:0}ul.t li{margin-bottom:5px;font-size:15px}
+.box{background:var(--soft);border-radius:12px;padding:14px;margin-top:14px;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:0 22px 22px;flex-wrap:wrap}
+</style>
+<footer><div class="w">
+  <p>Faculty of Engineering &amp; Technology, M S Ramaiah University of Applied Sciences · For 3rd-year B.Tech interdisciplinary projects and internships. WP and EA attributes follow the Washington Accord graduate attribute profiles used by NBA; programme outcomes PO1–PO12 follow the NBA list.</p>
+  <p>Project briefs are starting points: mentors may adjust scope, data sources and partner organisations before teams begin.</p>
+</div></footer>
+
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="pdT"><div class="pd" id="pd"></div></div>
+
+<script>
+{
+const D={ME:'Mechanical',AE:'Aerospace',CE:'Civil',CS:'Computer Science',EC:'Electronics & Comm.',EE:'Electrical',SC:'Science (Phy/Chem/Maths)'};
+const DK=Object.keys(D);
+const WPN={1:['Depth of knowledge','Cannot be resolved without in-depth engineering knowledge at the forefront of the discipline(s).'],2:['Conflicting requirements','Wide-ranging or conflicting technical, engineering and other issues.'],3:['Depth of analysis','No obvious solution; needs abstract thinking and originality to formulate suitable models.'],4:['Familiarity of issues','Involves infrequently encountered issues.'],5:['Codes & standards','Lies partly outside problems covered by standards and codes of practice.'],6:['Stakeholders','Diverse groups of stakeholders with widely varying needs.'],7:['Interdependence','High-level problem made of many interdependent component parts or sub-problems.']};
+const PO=['Engineering knowledge','Problem analysis','Design/development of solutions','Investigation of complex problems','Modern tool usage','Engineer and society','Environment and sustainability','Ethics','Individual and teamwork','Communication','Project management and finance','Life-long learning'];
+const P=[
+{id:'cold-chain',t:'Solar cold room for farm produce',th:'Energy & agriculture',m:'PI',d:['ME','EE','EC','CS','CE','SC'],sdg:'2, 7, 12',
+s:'Smallholder vegetable growers near Kolar lose 25–30% of tomatoes before sale. Design a 5-tonne, off-grid cold room that holds 4–8 °C through two cloudy days, costs under ₹6 lakh, and is run by a farmer cooperative with a phone.',
+wp:['Vapour-compression and phase-change thermal storage, PV sizing under monsoon irradiance, sensor drift and forecasting all need advanced coursework.','Lower cost vs longer autonomy; battery vs ice/PCM storage; produce humidity vs condensation and fungal growth.','Transient heat-load model coupled to a solar and demand forecast; no closed-form answer.','Ethylene from ripening produce, door-opening behaviour of rural users and dust on panels are rarely met in coursework.','BIS/IEC cover panels and refrigerants, but no code fixes autonomy days or produce-specific setpoints for off-grid rooms.','Farmers, cooperative, FPO financier, DISCOM, agri-department, buyers.','Envelope, refrigeration, PV + storage, controls, app and business model all interlock.'],
+r:{ME:'Envelope and refrigeration cycle, PCM thermal bank, transient heat-load model.',EE:'PV array, MPPT and battery/PCM trade-off, inverter-compressor drive.',EC:'Temperature, humidity and ethylene sensing; low-power LoRa/GSM telemetry.',CS:'Load and weather forecasting, setpoint control logic, farmer app in Kannada.',CE:'Foundation, insulated wall panels, rain and wind loads on the panel structure.',SC:'Post-harvest physiology, PCM material selection, uncertainty analysis.'},
+dl:['Heat-load and autonomy model with sensitivity study','Bill of materials under ₹6 lakh with life-cycle cost','1:10 instrumented thermal mock-up or validated simulation','Control and alert app prototype','Stakeholder report with cooperative operating model'],
+tools:'EES or Python CoolProp, PVsyst/SAM, ANSYS/OpenFOAM thermal, ESP32, Flutter',std:'IS 15541 cold-storage guidelines (ref), IEC 61215, ASHRAE Refrigeration Handbook ch. 21, BEE star norms',
+in:'8 weeks with a cold-chain start-up or NABARD-supported FPO: size a real site, log 4 weeks of door-opening and temperature data, deliver the autonomy model.'},
+{id:'bridge-twin',t:'Digital twin for bridge health monitoring',th:'Smart infrastructure',m:'PI',d:['CE','EC','CS','ME','SC'],sdg:'9, 11',
+s:'A 30 m RCC flyover on a busy corridor shows crack growth. Build a sensor network and calibrated digital twin that estimates remaining capacity and flags unsafe states in real time, with fewer than 20 sensors.',
+wp:['Structural dynamics, finite-element model updating, sensor physics and machine learning.','Sensor count and cost vs coverage; false alarms vs missed damage; traffic disruption during installation.','Inverse problem: identify stiffness loss from noisy modal data, which is ill-posed.','Temperature-driven frequency shifts and traffic-induced non-stationarity are rarely taught.','IRC codes govern design, not sensor placement or twin-based load rating.','Municipal corporation, traffic police, commuters, contractor, insurer.','Sensing, data pipeline, FE model, updating algorithm and dashboard depend on each other.'],
+r:{CE:'FE model, load rating per IRC, damage scenarios.',EC:'Accelerometer and strain-gauge nodes, synchronisation, power.',CS:'Streaming pipeline, model updating and anomaly detection, dashboard.',ME:'Modal testing, vibration signal processing, sensor mounting.',SC:'Bayesian inference and uncertainty quantification.'},
+dl:['Optimal sensor placement study','Calibrated FE twin updated from measured modes','Lab-scale beam demonstrator with induced damage','Alert logic with ROC analysis','Inspection-integration plan for the authority'],
+tools:'ANSYS/OpenSees, Python, MEMS accelerometers, Grafana/InfluxDB',std:'IRC 6, IRC 112, IRC SP 35 (inspection), ISO 13822',
+in:'8 weeks with a structural-monitoring firm or city corporation: instrument one span, collect ambient vibration data, update the FE model.'},
+{id:'agri-uav',t:'Variable-rate crop-spraying UAV',th:'Aerospace & mobility',m:'PI',d:['AE','ME','EC','CS','EE','SC'],sdg:'2, 3, 12',
+s:'Design a 10-litre spraying drone that varies chemical dose per square metre from multispectral crop-stress maps, cuts chemical use by 30%, and stays within DGCA Agricultural RPAS rules.',
+wp:['Rotor aerodynamics, downwash–droplet interaction, flight control, image analytics and agronomy.','Payload vs endurance; spray drift vs coverage; low cost vs certification.','Coupled downwash–droplet drift model with no standard solution.','Droplet behaviour in rotor wake and crop canopies is seldom studied.','DGCA SOP sets operations, not dose maps or drift limits.','Farmers, agronomists, pesticide makers, DGCA, villagers near fields.','Airframe, propulsion, sprayer, sensing, path planning and prescription map interlock.'],
+r:{AE:'Rotor sizing, downwash CFD, performance and endurance.',ME:'Frame, tank sloshing, nozzle and pump design.',EC:'Multispectral camera, GNSS-RTK, flight controller integration.',CS:'NDVI stress mapping, prescription map, coverage path planning.',EE:'Battery, ESC and motor sizing; power budget.',SC:'Pesticide chemistry, droplet physics, environmental risk.'},
+dl:['Mission and endurance model','Downwash + drift simulation','Prescription-map pipeline from images','Bench sprayer with variable-rate valve','DGCA compliance and risk assessment'],
+tools:'XFLR5/OpenVSP, ANSYS Fluent, ArduPilot, Python OpenCV, QGIS',std:'DGCA Drone Rules 2021 and Agri-spraying SOP, CIB&RC pesticide guidelines',
+in:'8 weeks with an agri-drone company: fly 3 trials, measure droplet deposition with water-sensitive paper, compare against the model.'},
+{id:'microgrid',t:'Campus microgrid with EV charging and peak shaving',th:'Energy & agriculture',m:'PI',d:['EE','CS','CE','ME','SC'],sdg:'7, 11, 13',
+s:'The campus pays heavy maximum-demand charges and plans 40 EV chargers. Design a rooftop-PV + battery microgrid with smart charging that cuts the peak by 25% and pays back in under 7 years.',
+wp:['Power-system protection, power electronics, optimisation and building loads.','Battery size vs payback; charging convenience vs peak limit; grid export rules.','Stochastic optimisation of PV, load and EV arrivals.','Islanding protection and EV-driven harmonics are uncommon in coursework.','CEA and KERC rules cover connection, not campus-level dispatch logic.','Estates, finance, students and staff with EVs, BESCOM, vendors.','Generation, storage, chargers, protection, scheduling and tariffs are coupled.'],
+r:{EE:'Load-flow, protection, PV/BESS sizing, harmonics.',CS:'EV-arrival model, MILP scheduling, charging app.',CE:'Roof structural check for panels, cable routing, BESS room.',ME:'Battery thermal management and ventilation.',SC:'Load statistics and forecasting.'},
+dl:['One year of 15-minute load analysis','Sized single-line diagram with protection settings','Dispatch optimiser with tariff model','Financial model with sensitivity','Hardware-in-loop or scaled demo'],
+tools:'ETAP/PowerFactory, HOMER, Python Pyomo, MATLAB Simulink',std:'CEA connectivity regulations, IEC 61851, IS 16221, KERC net-metering order',
+in:'8 weeks with the estates office or a solar EPC: log real loads, build the dispatch model, deliver a costed proposal.'},
+{id:'flutter-rig',t:'Low-cost aeroelastic flutter test rig',th:'Aerospace & mobility',m:'P',d:['AE','ME','EC','CS','SC'],sdg:'4, 9',
+s:'Design a wind-tunnel test rig that predicts and safely demonstrates flutter of a flexible wing section below 30 m/s, with an automatic stop before structural failure.',
+wp:['Unsteady aerodynamics, structural dynamics, control and signal processing.','Realistic flutter speed vs tunnel limits; safety vs observing the onset.','Coupled aeroelastic model with Theodorsen or vortex-lattice aerodynamics.','Limit-cycle oscillations and nonlinear stiffness are rarely seen.','No code covers teaching-scale flutter rigs.','Students, lab safety officer, tunnel owners, sponsors.','Wing design, mounts, sensing, prediction and safety stop are interdependent.'],
+r:{AE:'Aeroelastic model, flutter boundary, tunnel test plan.',ME:'Wing spar design, mount stiffness, modal testing.',EC:'Strain and accelerometer acquisition, real-time stop trigger.',CS:'Online damping estimation and flutter-margin prediction.',SC:'Composite material properties and uncertainty.'},
+dl:['Flutter-speed prediction with sensitivity','Rig CAD and stiffness tuning','Instrumented wing section','Real-time damping tracker','Safety case and test report'],
+tools:'MATLAB, XFLR5, NASTRAN SOL 145 or Python, NI DAQ/Arduino',std:'Lab safety SOP; references: AGARD and NASA flutter test practice',
+in:'Project only; the rig is reused as a lab experiment afterwards.'},
+{id:'flood-warning',t:'Flood early warning for a lake catchment',th:'Smart infrastructure',m:'PI',d:['CE','EC','CS','EE','SC'],sdg:'6, 11, 13',
+s:'Low-lying wards near a Bengaluru lake chain flood after 60 mm/h cloudbursts. Build a rainfall–runoff and drain-capacity model with a sensor network that gives residents 45 minutes of warning.',
+wp:['Urban hydrology, hydraulics, sensor networks and time-series forecasting.','Lead time vs false alarms; sensor cost vs density; open data vs privacy.','Coupled SWMM-type model with ML nowcasting under sparse data.','Encroached drains and silted culverts behave unlike textbook channels.','CPHEEO manual covers drain design, not warning thresholds.','Residents, BBMP, lake trusts, KSNDMC, police.','Rain gauges, level sensors, model, alerts and evacuation plan depend on each other.'],
+r:{CE:'Catchment delineation, drain capacity survey, SWMM model.',EC:'Ultrasonic level and tipping-bucket nodes, LoRaWAN.',CS:'Nowcasting model, alert service, multilingual messaging.',EE:'Solar power for nodes, siren and backup.',SC:'Rainfall statistics and extreme-value analysis.'},
+dl:['Calibrated runoff model','Sensor node with field trial','Nowcast with lead-time vs accuracy curve','Alert service prototype','Ward response plan with stakeholders'],
+tools:'EPA SWMM, QGIS, Python, LoRaWAN, KSNDMC data',std:'CPHEEO storm-water manual 2019, NDMA urban-flood guidelines',
+in:'8 weeks with a lake trust, KSNDMC or a civic-tech NGO: install two gauges, calibrate on real storms.'},
+{id:'emg-hand',t:'Affordable EMG-controlled prosthetic hand',th:'Health',m:'PI',d:['ME','EC','CS','EE','SC'],sdg:'3, 10',
+s:'Design a below-elbow prosthetic hand under ₹40,000 that performs 6 grips from forearm EMG, weighs under 450 g and lasts a full day on one charge.',
+wp:['Mechanism synthesis, biosignal processing, embedded ML and human physiology.','Grip force vs weight; more grips vs control accuracy; cost vs durability.','Classifying noisy EMG under sweat and fatigue drift.','Socket fit, skin interface and user fatigue are rarely met.','ISO 22523 covers prostheses broadly, not low-cost myoelectric control.','Amputees, prosthetists, doctors, NGOs, manufacturers.','Fingers, actuators, sensing, classifier, battery and socket interact.'],
+r:{ME:'Underactuated finger linkages, 3D-printed structure, grip force tests.',EC:'EMG front-end, filtering, embedded hardware.',CS:'Gesture classifier robust to drift, calibration app.',EE:'Motor drives, battery and power management.',SC:'Muscle physiology, biocompatible materials, user-trial ethics.'},
+dl:['Mechanism kinematics and force analysis','EMG acquisition board','Classifier with cross-session accuracy','Working hand prototype','User-trial protocol for ethics approval'],
+tools:'SolidWorks, ANSYS, MyoWare/ADS1299, TensorFlow Lite Micro',std:'ISO 22523, ISO 10328 (ref), IEC 60601-1 principles',
+in:'8 weeks with a prosthetics NGO or hospital: gather EMG from volunteers under supervision, tune the classifier.'},
+{id:'h2-powertrain',t:'Hydrogen fuel-cell powertrain for a cargo drone',th:'Aerospace & mobility',m:'P',d:['AE','ME','EE','SC','CS'],sdg:'7, 9, 13',
+s:'Extend a 5 kg cargo drone from 25 to 90 minutes with a PEM fuel-cell + battery hybrid, keeping take-off mass under 25 kg and hydrogen storage safe.',
+wp:['Electrochemistry, power electronics, aircraft performance and thermal design.','Endurance vs mass; fuel-cell transient lag vs battery size; safety vs cost.','Hybrid energy management under gusts and climbs.','Hydrogen embrittlement and purge losses are new to most students.','No Indian code for hydrogen on small UAVs.','Operators, DGCA, PESO, fire services, logistics customers.','Fuel cell, tank, battery, converter, thermal and airframe are coupled.'],
+r:{AE:'Mission and mass budget, aircraft performance.',ME:'Tank mounting, cooling and crash safety.',EE:'DC-DC converter, hybrid power management.',SC:'PEM electrochemistry, hydrogen safety.',CS:'Energy-management controller and simulation.'},
+dl:['Mission-level hybrid sizing model','Power-management algorithm with HIL test','Thermal and safety design','Bench test with a small PEM stack','Regulatory gap analysis'],
+tools:'MATLAB Simscape, Python, LTspice, CAD',std:'ISO 22734, IEC 62282, PESO gas cylinder rules',
+in:'Project only; may become an internship with a fuel-cell start-up.'},
+{id:'cubesat',t:'CubeSat power, thermal and comms subsystem',th:'Aerospace & mobility',m:'PI',d:['AE','EC','EE','ME','CS','SC'],sdg:'9, 13',
+s:'Design the electrical power, thermal control and UHF link of a 2U CubeSat for a 500 km sun-synchronous orbit carrying a small Earth-imaging payload, with positive power margin in eclipse season.',
+wp:['Orbital mechanics, space thermal, power electronics and RF link design.','Payload power vs battery mass; antenna gain vs deployment risk; cost vs radiation tolerance.','Coupled orbit-thermal-power simulation.','Vacuum thermal, radiation upsets and deployment failures are rare in coursework.','CubeSat spec covers form factor, not mission margins.','ISRO/IN-SPACe, university, payload team, ham-radio community.','EPS, thermal, comms, structure and software must close together.'],
+r:{AE:'Orbit and attitude, thermal model, structural loads.',EC:'UHF link budget, transceiver and antenna.',EE:'Solar array, MPPT, battery and power distribution.',ME:'Structure, deployables and vibration test.',CS:'Flight software and ground-station decoder.',SC:'Radiation environment, space materials.'},
+dl:['Power budget across orbit','Thermal model with hot/cold cases','Link budget with ground station','EPS breadboard','Subsystem review package'],
+tools:'GMAT, STK (edu), Thermal Desktop or Python, KiCad, GNU Radio',std:'CubeSat Design Specification Rev 14, ECSS-E-ST-20C (ref), IN-SPACe norms',
+in:'8 weeks with a space start-up or the university satellite team: build and test the EPS breadboard.'},
+{id:'air-traffic',t:'Air quality–aware traffic signal control',th:'Smart infrastructure',m:'PI',d:['CS','EC','CE','EE','SC'],sdg:'3, 11',
+s:'Retime 6 signalised junctions on one corridor to cut PM2.5 exposure at bus stops by 20% without raising average travel time by more than 5%.',
+wp:['Traffic engineering, sensing, reinforcement learning and atmospheric chemistry.','Emissions vs delay; pedestrians vs vehicles; low-cost sensors vs accuracy.','Multi-objective signal optimisation with uncertain demand.','Low-cost PM sensor humidity bias and mixed Indian traffic are unusual.','IRC signal codes do not consider exposure.','Traffic police, BMTC, residents, vendors, pollution control board.','Counts, sensors, emission model, controller and evaluation interlock.'],
+r:{CS:'Traffic simulation and RL signal controller.',EC:'PM2.5 and vehicle-count sensor nodes, calibration.',CE:'Junction surveys, saturation flow, IRC timing.',EE:'Power and signal-controller interfacing.',SC:'Dispersion model and sensor calibration statistics.'},
+dl:['Corridor survey and calibrated SUMO model','Sensor network with calibration report','Optimised timing plans','Exposure and delay evaluation','Pilot proposal to traffic police'],
+tools:'SUMO, Python RL libraries, PM sensors, COPERT factors',std:'IRC 93 signal design, CPCB AQI method',
+in:'8 weeks with a smart-city SPV or traffic police: collect counts and PM data at two junctions.'},
+{id:'printed-house',t:'3D-printed low-carbon housing module',th:'Sustainable buildings',m:'P',d:['CE','ME','EE','CS','SC'],sdg:'9, 11, 13',
+s:'Design a 25 m² 3D-printed concrete housing unit using 30% industrial by-products that stays under 32 °C indoors in Bengaluru summer without AC and costs 20% less than brick.',
+wp:['Concrete rheology, structural design, robotics, building physics.','Printability vs strength; thermal mass vs cost; speed vs quality.','Layer-interface strength and passive thermal performance need new models.','Fresh-state behaviour of printed concrete is new to students.','IS 456 does not cover printed walls.','Housing board, residents, contractor, municipal approver, material suppliers.','Mix, printer path, structure, thermal and services are linked.'],
+r:{CE:'Mix design, structural design, test programme.',ME:'Printer gantry and extrusion, toolpath.',EE:'Solar and wiring embedded in printed walls.',CS:'Slicing and path optimisation, thermal simulation scripts.',SC:'Cement chemistry, by-product characterisation.'},
+dl:['Printable mix with test data','Structural and thermal design','Printed wall panel samples','Cost and carbon comparison','Approval pathway report'],
+tools:'ANSYS/ABAQUS, EnergyPlus, Arduino/Marlin printer, Python',std:'IS 456, IS 10262, NBC 2016, BIS draft on 3D concrete printing (ref)',
+in:'Project only.'},
+{id:'ev-battery',t:'EV battery pack thermal management',th:'Energy & agriculture',m:'PI',d:['ME','EE','CS','SC','EC'],sdg:'7, 9, 12',
+s:'Design cooling and a battery-management strategy for a 10 kWh two-wheeler pack that keeps cell spread under 5 °C at 45 °C ambient during fast charging and limits degradation over 1,500 cycles.',
+wp:['Heat transfer, electrochemistry, embedded control and data-driven ageing.','Cooling performance vs mass and cost; fast charge vs life.','Coupled electro-thermal-ageing model.','Thermal runaway propagation is rarely studied.','AIS-156 sets safety tests, not optimal cooling.','OEM, riders, charging operators, recyclers, regulators.','Cells, cooling, BMS, charger and enclosure interact.'],
+r:{ME:'Cold plate or immersion design, CFD.',EE:'Cell balancing and charge profiles.',CS:'State-of-health estimation with ML.',SC:'Li-ion degradation chemistry.',EC:'BMS sensing and CAN communication.'},
+dl:['Electro-thermal pack model','Cooling design with CFD','BMS algorithm with SOH estimator','Module-level test','Safety and AIS-156 check'],
+tools:'ANSYS Fluent, MATLAB Simscape Battery, PyBaMM, Python',std:'AIS-156, IS 17855, IEC 62660',
+in:'8 weeks with an EV OEM or battery start-up: test a module, calibrate the model.'},
+{id:'factory-twin',t:'Predictive-maintenance digital twin for a CNC line',th:'Industry 4.0',m:'PI',d:['ME','CS','EC','EE'],sdg:'8, 9',
+s:'Cut unplanned downtime of a 5-machine CNC cell by 30% using vibration, spindle-current and acoustic data, with a twin that predicts tool wear and bearing failure.',
+wp:['Machining, vibration analysis, sensors and ML.','False alarms vs missed failures; retrofitting cost vs coverage.','Remaining-useful-life estimation from limited failures.','Mixed batch production and sparse labels.','ISO 13374 sets architecture, not thresholds.','Plant manager, operators, maintenance, OEM, IT.','Sensors, edge, model, scheduler and dashboard depend on each other.'],
+r:{ME:'Failure modes, wear mechanics, test plan.',CS:'Data pipeline, RUL models, maintenance scheduler.',EC:'Edge acquisition, sensors, wireless.',EE:'Spindle current sensing, drive data.'},
+dl:['FMEA for the cell','Retrofit sensing kit','RUL model with validation','Maintenance scheduler','ROI case'],
+tools:'Python, Node-RED, MQTT, edge devices',std:'ISO 13374, ISO 10816/20816, IEC 62443 (ref)',
+in:'8 weeks in a manufacturing MSME: instrument two machines and build the first RUL model.'},
+{id:'biogas',t:'Campus food-waste biogas optimisation',th:'Sustainable buildings',m:'PI',d:['CE','ME','SC','EE','CS'],sdg:'7, 11, 12',
+s:'Turn 600 kg/day of hostel food waste into cooking gas and electricity, raising methane yield by 20% and removing odour complaints.',
+wp:['Anaerobic digestion kinetics, process design, energy systems.','Yield vs retention time; odour control vs cost; gas use vs power.','Kinetic modelling with variable feed.','Seasonal feed variation and inhibition are uncommon.','MNRE norms cover plant types, not campus optimisation.','Hostel mess, students, estates, municipality.','Feed, digester, gas cleaning, use and digestate interlock.'],
+r:{CE:'Digester and slurry handling, environmental compliance.',ME:'Mixing, heating, gas storage and engine.',SC:'Microbiology and kinetics.',EE:'Gas-to-power and grid tie.',CS:'Monitoring and yield prediction.'},
+dl:['Feed characterisation','Kinetic model','Process upgrade design','Monitoring system','Financial and carbon case'],
+tools:'ADM1 in Python, Aspen (edu), sensors',std:'MNRE biogas guidelines, CPCB SWM Rules 2016',
+in:'8 weeks with campus estates or a biogas firm: monitor and tune the plant.'},
+{id:'med-drone',t:'BVLOS medical delivery drone network',th:'Aerospace & mobility',m:'PI',d:['AE','CS','EC','EE','CE'],sdg:'3, 9',
+s:'Deliver blood and vaccines within 40 minutes to 12 primary health centres in a hilly district, keeping cargo at 2–8 °C and meeting a DGCA beyond-visual-line-of-sight safety case.',
+wp:['Flight performance, routing, communications and cold-chain.','Coverage vs fleet cost; payload temperature vs mass; safety vs speed.','Network design with weather and terrain.','BVLOS risk and terrain RF shadows.','DGCA BVLOS rules are evolving.','Health department, PHCs, DGCA, villagers, operators.','Aircraft, routes, comms, landing pads and cold box are interlinked.'],
+r:{AE:'Airframe and range, risk assessment.',CS:'Route and fleet optimisation.',EC:'4G/RF link and tracking.',EE:'Charging and battery logistics.',CE:'Landing pads and site layout.'},
+dl:['Demand model','Fleet and route optimiser','Comms coverage map','Cold-box design','SORA-style safety case'],
+tools:'Python OR-Tools, QGIS, ArduPilot SITL, RF planning tools',std:'DGCA Drone Rules 2021, JARUS SORA',
+in:'8 weeks with a drone delivery start-up or health department.'},
+{id:'water-leak',t:'Smart water distribution leak detection',th:'Smart infrastructure',m:'PI',d:['CE','EC','CS','EE','ME'],sdg:'6, 11',
+s:'Cut non-revenue water from 35% to 20% in a 2,000-connection zone using pressure and flow sensing with a hydraulic model.',
+wp:['Pipe hydraulics, transients, sensors and data analytics.','Sensor density vs cost; detection speed vs false alarms.','Leak localisation from sparse data.','Intermittent supply in Indian cities.','CPHEEO manual covers design, not leak analytics.','Water board, residents, contractors.','Sensors, model, localisation and repair planning interlock.'],
+r:{CE:'Network model and calibration.',EC:'Pressure loggers and telemetry.',CS:'Leak localisation algorithms.',EE:'Pumping and power.',ME:'Pump curves and transient analysis.'},
+dl:['Calibrated EPANET model','Sensor placement design','Leak-localisation algorithm','Pilot results','Water-board plan'],
+tools:'EPANET, WNTR, Python, loggers',std:'CPHEEO water supply manual, IS 4985',
+in:'8 weeks with BWSSB or a water-tech company.'}
+];
+const TH=[...new Set(P.map(p=>p.th))];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const col=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
+let sel=new Set();
+const st={q:'',th:'',mode:''};
+$('sP').textContent=P.length;
+
+/* legend */
+$('legend').innerHTML=DK.map(k=>`<button class="chip" aria-pressed="false" data-k="${k}"><span class="dot" style="background:var(--${k})"></span>${D[k]}</button>`).join('');
+$('legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));draw();cards()};
+
+/* map */
+const svg=$('map');
+function draw(){
+  const W=Math.max(svg.clientWidth,700),H=400,top=40,lh=(H-top-20)/DK.length,left=150,cw=(W-left-20)/P.length;
+  let s='';
+  DK.forEach((k,i)=>{const y=top+i*lh+lh/2,on=!sel.size||sel.has(k);
+    s+=`<text x="8" y="${y+5}" font-size="13" font-weight="700" fill="var(--ink)" opacity="${on?1:.35}">${esc(D[k].split(' (')[0])}</text>`;
+    s+=`<line x1="${left-10}" x2="${W-10}" y1="${y}" y2="${y}" stroke="var(--${k})" stroke-width="7" stroke-linecap="round" opacity="${on?1:.2}"/>`});
+  P.forEach((p,j)=>{const x=left+cw*j+cw/2,ys=p.d.map(k=>top+DK.indexOf(k)*lh+lh/2),y0=Math.min(...ys),y1=Math.max(...ys),hit=match(p);
+    s+=`<g class="st" tabindex="0" role="button" aria-label="Project ${j+1}: ${esc(p.t)}" data-i="${j}" opacity="${hit?1:.18}">`;
+    s+=`<rect x="${x-6}" y="${y0}" width="12" height="${y1-y0}" rx="6" fill="var(--ink)"/>`;
+    ys.forEach(y=>s+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`);
+    s+=`<text x="${x}" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${j+1}</text><title>${esc(p.t)}</title></g>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)openP(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(+g.dataset.i)}});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* WP list */
+$('wplist').innerHTML=Object.entries(WPN).map(([n,[a,b]])=>`<div class="wp"><b>WP${n}</b><div><i>${a}.</i> ${b}</div></div>`).join('');
+
+/* catalogue */
+$('fTheme').innerHTML='<option value="">All themes</option>'+TH.map(t=>`<option>${esc(t)}</option>`).join('');
+function match(p){
+  if(sel.size&&![...sel].every(k=>p.d.includes(k)))return false;
+  if(st.th&&p.th!==st.th)return false;
+  if(st.mode&&!p.m.includes(st.mode))return false;
+  if(st.q){const h=(p.t+' '+p.s+' '+p.th+' '+p.tools).toLowerCase();if(!st.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
+  return true}
+const tags=p=>p.d.map(k=>`<span class="tag" style="background:var(--${k})">${k==='CS'?'CSE':k==='EC'?'ECE':k==='EE'?'EEE':k==='SC'?'Science':k}</span>`).join('');
+function cards(){
+  const L=P.map((p,i)=>[p,i]).filter(([p])=>match(p));
+  $('cards').innerHTML=L.length?L.map(([p,i])=>`<button class="card" data-i="${i}"><div class="ch"><span class="num">${i+1}</span><h3 style="margin:0">${esc(p.t)}</h3></div><div class="tags">${tags(p)}</div><p style="margin:0;font-size:15px">${esc(p.s)}</p><div class="meta">${esc(p.th)} · ${p.m.includes('I')?'Project or 8-week internship':'Semester project'} · SDG ${esc(p.sdg)}</div></button>`).join(''):'<div class="empty">No project uses all the selected disciplines with these filters. Clear a filter, or propose your own below.</div>';
+  draw()}
+$('cards').onclick=e=>{const c=e.target.closest('.card');if(c)openP(+c.dataset.i)};
+$('q').oninput=e=>{st.q=e.target.value.trim();cards()};
+$('fTheme').onchange=e=>{st.th=e.target.value;cards()};
+$('fMode').onchange=e=>{st.mode=e.target.value;cards()};
+$('clr').onclick=()=>{st.q=st.th=st.mode='';$('q').value='';$('fTheme').value='';$('fMode').value='';sel.clear();$('legend').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));cards()};
+
+/* detail */
+let cur=-1,lastFocus=null;
+function brief(p,i){
+  return `Project ${i+1}: ${p.t}\nTheme: ${p.th} | Disciplines: ${p.d.map(k=>D[k]).join(', ')} | SDG ${p.sdg}\n\nProblem\n${p.s}\n\nWhy it is a complex engineering problem\n${p.wp.map((w,n)=>`WP${n+1} ${WPN[n+1][0]}: ${w}`).join('\n')}\n\nDiscipline roles\n${p.d.map(k=>`${D[k]}: ${p.r[k]}`).join('\n')}\n\nDeliverables\n${p.dl.map(x=>'- '+x).join('\n')}\n\nTools: ${p.tools}\nCodes/standards: ${p.std}\nInternship: ${p.in}\nPOs: PO1–PO12 (see rubric)`}
+function openP(i){
+  const p=P[i];cur=i;lastFocus=document.activeElement;
+  $('pd').innerHTML=`<div class="pdh"><div class="ch" style="margin-bottom:8px"><span class="num">${i+1}</span><span class="meta">${esc(p.th)} · SDG ${esc(p.sdg)} · ${p.m.includes('I')?'Semester project or 8-week internship':'Semester project'}</span></div><h2 id="pdT">${esc(p.t)}</h2><div class="tags">${tags(p)}</div><button class="x" id="xb" aria-label="Close">×</button></div>
+  <div class="pdb"><div><h3>Problem statement</h3><p>${esc(p.s)}</p>
+  <h3>Why it is a complex engineering problem</h3>${p.wp.map((w,n)=>`<div class="wpr"><b>WP${n+1}</b><div><b style="background:none;color:inherit;font-size:15px">${WPN[n+1][0]}:</b> ${esc(w)}</div></div>`).join('')}
+  <h3>Deliverables</h3><ul class="t">${p.dl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div><h3>Who does what</h3>${p.d.map(k=>`<div class="role"><span style="background:var(--${k})"></span><div><b>${D[k]}:</b> ${esc(p.r[k])}</div></div>`).join('')}
+  <div class="box"><b>Tools:</b> ${esc(p.tools)}</div><div class="box"><b>Codes &amp; standards:</b> ${esc(p.std)}</div>
+  <div class="box"><b>Internship route:</b> ${esc(p.in)}</div>
+  <div class="box"><b>Outcomes assessed:</b> PO1–PO5 through the analysis and design work, PO6–PO8 through the stakeholder, sustainability and ethics review, PO9–PO12 through teamwork, reviews and the project plan.</div></div></div>
+  <div class="nav"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2" id="pv">← Previous</button><button class="btn2" id="nx">Next →</button></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="msg" id="cpm"></span><button class="btn2" id="cp">Copy brief</button><button class="btn" id="go">Register for this project</button></div></div>`;
+  $('ov').classList.add('on');document.body.style.overflow='hidden';$('ov').scrollTop=0;
+  $('xb').onclick=closeP;$('pv').onclick=()=>openP((i-1+P.length)%P.length);$('nx').onclick=()=>openP((i+1)%P.length);
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(brief(p,i));$('cpm').textContent='Copied'}catch(e){$('cpm').textContent='Copy blocked by the browser'}};
+  $('go').onclick=()=>{closeP();$('rP1').value=p.id;location.hash='register';$('register').scrollIntoView()};
+  $('xb').focus();
+  if(location.hash!=='#p-'+p.id)history.replaceState(null,'','#p-'+p.id)}
+function closeP(){$('ov').classList.remove('on');document.body.style.overflow='';cur=-1;if(location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('ov').onclick=e=>{if(e.target.id==='ov')closeP()};
+document.addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')closeP();if(e.key==='ArrowRight')openP((cur+1)%P.length);if(e.key==='ArrowLeft')openP((cur-1+P.length)%P.length)});
+function route(){const h=location.hash.slice(1);if(h.startsWith('p-')){const i=P.findIndex(p=>'p-'+p.id===h);if(i>=0)openP(i)}}
+window.addEventListener('hashchange',route);
+
+/* team finder */
+const tsel=new Set();
+$('tpick').innerHTML=DK.map(k=>`<button class="chip" aria-pressed="false" data-k="${k}"><span class="dot" style="background:var(--${k})"></span>${D[k]}</button>`).join('');
+$('tpick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;tsel.has(k)?tsel.delete(k):tsel.add(k);b.setAttribute('aria-pressed',tsel.has(k));team()};
+function team(){
+  if(!tsel.size){$('tres').innerHTML='<p class="mut">Pick at least one discipline.</p>';return}
+  const L=P.map((p,i)=>{const have=p.d.filter(k=>tsel.has(k)),miss=p.d.filter(k=>!tsel.has(k));return{p,i,have,miss,score:have.length/p.d.length-.02*miss.length}}).filter(x=>x.have.length).sort((a,b)=>b.score-a.score).slice(0,8);
+  $('tres').innerHTML=L.map(x=>`<div class="match"><span class="num">${x.i+1}</span><div><button class="link" data-i="${x.i}">${esc(x.p.t)}</button><div class="meta">${x.miss.length?'Recruit: '+x.miss.map(k=>D[k]).join(', '):'Your team covers every discipline'}</div></div><div class="fit" title="${Math.round(x.have.length/x.p.d.length*100)}% covered"><i style="width:${x.have.length/x.p.d.length*100}%"></i></div></div>`).join('')}
+$('tres').onclick=e=>{const b=e.target.closest('.link');if(b)openP(+b.dataset.i)};
+
+/* checker */
+const LV=[['0','Absent'],['1','Partly'],['2','Strongly']];
+$('sliders').innerHTML=Object.entries(WPN).map(([n,[a,b]])=>`<div class="sl"><b>WP${n}</b><label for="w${n}">${a} <span class="mut" style="font-size:13px">— ${b}</span></label><select id="w${n}">${LV.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`).join('');
+$('sliders').onchange=verdict;
+function verdict(){
+  const v=[1,2,3,4,5,6,7].map(n=>+$('w'+n).value),others=v.slice(1).filter(x=>x>0).length,strong=v.slice(1).filter(x=>x===2).length;
+  let h,t;
+  if(v[0]===0){h='Not yet a complex problem';t='WP1 is mandatory: the problem must need in-depth engineering knowledge. Add an analysis that goes beyond routine coursework, such as a coupled model or an inverse problem.'}
+  else if(others>=5&&strong>=3&&v[0]===2){h='Complex engineering problem';t='Strong on depth of knowledge and most of WP2–WP7. Suitable for a capstone or interdisciplinary project. Record the justification for each WP in your proposal.'}
+  else if(others>=3){h='Qualifies, could be stronger';t='WP1 plus '+others+' other attributes. Strengthen the weakest ones: add a real stakeholder with conflicting needs (WP6) or a requirement no code covers (WP5).'}
+  else{h='Too narrow';t='Only '+others+' of WP2–WP7 present. Widen the scope with a second discipline, a real site or client, or conflicting constraints such as cost vs safety.'}
+  $('verdict').innerHTML=`<b>${h}</b><p>${t}</p><p class="mut" style="font-size:14px;margin:0">WP1: ${LV[v[0]][1]} · Others present: ${others} of 6 · Strong: ${strong}</p>`}
+verdict();
+
+/* timeline and rubric */
+const T=[['Weeks 1–2',0,2,'Frame problem, meet stakeholders'],['Weeks 3–4',2,4,'Requirements and conflict matrix'],['Weeks 5–7',4,7,'Models and analysis (Review 1)'],['Weeks 8–10',7,10,'Prototype or simulation build'],['Weeks 11–12',10,12,'Verification and validation (Review 2)'],['Week 13',12,13,'Sustainability, ethics, cost'],['Week 14',13,14,'Final review and demo']];
+$('tl').innerHTML=T.map(([l,a,b,t])=>`<div class="tr"><span>${l}</span><div class="tb"><i style="left:${a/14*100}%;width:${(b-a)/14*100}%" title="${t}">${t}</i></div></div>`).join('')+`<div class="tr"><span>Internship</span><div class="tb"><i style="left:0;width:100%;background:var(--AE);color:#fff">8 weeks: weeks 1–2 framing on site · 3–6 data and model · 7 validation · 8 report to partner</i></div></div>`;
+const RB=[['Problem definition and requirements conflict matrix','1, 2, 6',15,'Every stakeholder need traced to a requirement; conflicts quantified and resolved with explicit trade-offs.','Requirements listed without sources or trade-offs.'],
+['Depth of analysis and modelling','1, 2, 4',20,'Discipline models coupled and validated; assumptions and uncertainty stated.','Separate calculations per discipline, not integrated.'],
+['Design and integration','3, 5',20,'Integrated design meets the key requirements, with tools used appropriately and interfaces specified.','Partial design; interfaces between subsystems unclear.'],
+['Verification and validation','4, 5',15,'Test or simulation plan executed; results compared with predictions and gaps explained.','Results reported without comparison to predictions.'],
+['Codes, safety, sustainability and ethics','6, 7, 8',10,'Applicable codes cited, gaps beyond codes argued, life-cycle and social impact assessed.','Codes listed without application.'],
+['Teamwork and project management','9, 11',10,'Clear roles, logbook, budget and schedule tracked; peer review consistent.','Uneven contribution; schedule not tracked.'],
+['Communication and reflection','10, 12',10,'Report and demo clear to both specialists and stakeholders; lessons learnt documented.','Report readable only by one discipline.']];
+$('rub').tBodies[0].innerHTML=RB.map(r=>`<tr><td><b>${r[0]}</b></td><td>PO ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+/* registration */
+const opts=P.map((p,i)=>`<option value="${p.id}">${i+1}. ${esc(p.t)}</option>`).join('');
+$('rP1').innerHTML='<option value="">Choose a project</option>'+opts;$('rP2').innerHTML='<option value="">None</option>'+opts;
+const pname=id=>{const i=P.findIndex(p=>p.id===id);return i<0?'':(i+1)+'. '+P[i].t};
+let db=null,user=null,me=null,regs=[],isOwner=false;
+function counts(){
+  const c={};regs.forEach(r=>{if(r.p1)c[r.p1]=(c[r.p1]||0)+1;if(r.p2)c[r.p2]=(c[r.p2]||0)+1});
+  const mx=Math.max(1,...Object.values(c));
+  $('sT').textContent=regs.length;
+  $('counts').innerHTML=P.map((p,i)=>`<div class="cnt"><b>${i+1}</b><div><div style="font-size:14px">${esc(p.t)}</div><div class="cb"><i style="width:${(c[p.id]||0)/mx*100}%"></i></div></div><span>${c[p.id]||0}</span></div>`).join('')}
+async function list(){
+  if(!isOwner)return;
+  let ps={};try{ps=await user.profiles(regs.map(r=>r.uid))}catch(e){}
+  const tb=$('regs').tBodies[0];tb.innerHTML='';
+  regs.forEach(r=>{const tr=tb.insertRow();[r.team,LOCAL?new Date(r.at).toLocaleDateString():(ps[r.uid]&&ps[r.uid].name)||'Someone',pname(r.p1),pname(r.p2),{P:'Project',I:'Internship',B:'Both'}[r.mode]||'',r.members].forEach(v=>{tr.insertCell().textContent=v||''})});
+  $('csv').onclick=async()=>{const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';const rows=[['Team','Registered by','First choice','Second choice','Mode','Members','Note']].concat(regs.map(r=>[r.team,(ps[r.uid]&&ps[r.uid].name)||'',pname(r.p1),pname(r.p2),r.mode,r.members,r.note]));try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));$('csvMsg').textContent='Copied '+regs.length+' rows'}catch(e){$('csvMsg').textContent='Copy blocked by the browser'}}}
+function fill(r){$('rTeam').value=r.team||'';$('rMembers').value=r.members||'';$('rP1').value=r.p1||'';$('rP2').value=r.p2||'';$('rMode').value=r.mode||'P';$('rNote').value=r.note||'';$('rDel').hidden=false;$('rSave').textContent='Update registration'}
+let filled=false;
+const LOCAL=typeof window.claude==='undefined'||!window.claude||typeof window.claude.use!=='function';
+const LK='cep-regs-v1';
+const lget=()=>{try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return []}};
+const lput=a=>{try{localStorage.setItem(LK,JSON.stringify(a));return true}catch(e){return false}};
+if(LOCAL){
+  isOwner=true;me='local';regs=lget();
+  $('regnote').textContent='This copy keeps registrations in this browser only, so use it on the coordinator\'s computer or ask teams to send the downloaded CSV. Saving with an existing team name updates that team.';
+  $('ownerbox').hidden=false;$('regs').rows[0].cells[1].textContent='Saved on';
+  const dl=document.createElement('button');dl.className='btn2';dl.textContent='Download CSV';dl.style.marginLeft='8px';$('csv').after(dl);
+  dl.onclick=()=>{const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';const rows=[['Team','First choice','Second choice','Mode','Members','Note']].concat(regs.map(r=>[r.team,pname(r.p1),pname(r.p2),r.mode,r.members,r.note]));
+    const b=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cep-registrations.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  user={profiles:async()=>({})};
+  counts();list();
+  $('rf').onsubmit=e=>{e.preventDefault();
+    const r={uid:'',team:$('rTeam').value.trim(),members:$('rMembers').value.trim(),p1:$('rP1').value,p2:$('rP2').value,mode:$('rMode').value,note:$('rNote').value.trim(),at:Date.now()};
+    if(!r.team||!r.p1){$('rMsg').textContent='Team name and first choice are needed.';return}
+    if(r.p1===r.p2){$('rMsg').textContent='Choose two different projects.';return}
+    r.uid='t-'+r.team.toLowerCase();
+    regs=regs.filter(x=>x.uid!==r.uid).concat([r]);
+    $('rMsg').textContent=lput(regs)?'Saved: '+r.team+' → '+pname(r.p1):'Not saved: this browser blocks local storage.';
+    counts();list();$('rf').reset()};
+  $('rDel').hidden=false;$('rDel').textContent='Withdraw team named above';
+  $('rDel').onclick=()=>{const id='t-'+$('rTeam').value.trim().toLowerCase();const n=regs.length;regs=regs.filter(x=>x.uid!==id);lput(regs);counts();list();$('rMsg').textContent=n>regs.length?'Removed.':'No team with that name.'};
+} else
+(async()=>{
+  const tmo=setTimeout(()=>{if(!db)$('regnote').textContent='Registration is not available in this view. Open the page on claude.ai while signed in.'},10000);
+  try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
+  clearTimeout(tmo);
+  if(!db||!user){$('regnote').textContent='Registration needs you to be signed in to Claude. You can still browse every project.';$('rSave').disabled=true;counts();return}
+  try{me=await user.id();isOwner=!!(await user.isOwner())}catch(e){}
+  $('regnote').textContent='One registration per person; the team lead registers for the team. You can update or withdraw until mentors finalise allocations.';
+  if(isOwner)$('ownerbox').hidden=false;
+  db.collection('interest').onSnapshot(s=>{regs=s.docs.map(d=>Object.assign({uid:d.id},d.data()));counts();list();
+    const mine=regs.find(r=>r.uid===me);if(mine&&!filled&&!s.metadata?.fromCache){fill(mine);filled=true}},
+    e=>{$('rMsg').textContent='Could not load registrations.'});
+})();
+if(!LOCAL)$('rf').onsubmit=async e=>{e.preventDefault();if(!db||!me)return;
+  const r={team:$('rTeam').value.trim(),members:$('rMembers').value.trim(),p1:$('rP1').value,p2:$('rP2').value,mode:$('rMode').value,note:$('rNote').value.trim(),at:Date.now()};
+  if(!r.team||!r.p1){$('rMsg').textContent='Team name and first choice are needed.';return}
+  if(r.p1===r.p2){$('rMsg').textContent='Choose two different projects.';return}
+  $('rSave').disabled=true;$('rMsg').textContent='Saving…';
+  try{await db.doc('interest/'+me).set(r);filled=true;$('rDel').hidden=false;$('rSave').textContent='Update registration';$('rMsg').textContent='Saved: '+r.team+' → '+pname(r.p1)}
+  catch(err){$('rMsg').textContent='Not saved: you may only have view access. Ask the page owner for interact access.'}
+  $('rSave').disabled=false};
+if(!LOCAL)$('rDel').onclick=async()=>{if(!db||!me)return;try{await db.doc('interest/'+me).delete();$('rf').reset();$('rDel').hidden=true;$('rSave').textContent='Save registration';$('rMsg').textContent='Registration withdrawn.'}catch(e){$('rMsg').textContent='Could not withdraw.'}};
+
+if(!LOCAL)counts();cards();team();route();
+}
+</script>
+</body>
+</html>
