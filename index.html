@@ -138,6 +138,7 @@ header h1{font-size:clamp(32px,5.4vw,52px);max-width:16ch}
 </div></section>
 
 <style>
+.pos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}.pos div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}.pos b{display:block}.pos span{font-size:13px;color:var(--mut)}
 .rub{width:100%;border-collapse:collapse;font-size:15px}
 .rub th,.rub td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
 .rub th{font-size:13px;color:var(--mut);font-weight:700}
@@ -151,6 +152,7 @@ header h1{font-size:clamp(32px,5.4vw,52px);max-width:16ch}
   <p class="lede">The same plan and rubric apply to every project, so teams from different departments are assessed on one scale. Internships compress the plan into 8 weeks.</p>
   <h3>14-week semester plan</h3>
   <div class="tl" id="tl"></div>
+  <h3 style="margin-top:28px">Programme outcomes (NBA Tier-I, GAPC v4.0)</h3><div class="pos" id="pos"></div>
   <h3 style="margin-top:28px">Rubric (100 marks)</h3>
   <div class="scroll"><table class="rub stack" id="rub"><thead><tr><th>Criterion</th><th>POs</th><th>Marks</th><th>Exemplary</th><th>Developing</th></tr></thead><tbody></tbody></table></div>
 </div></section>
@@ -214,7 +216,7 @@ ul.t{padding-left:18px;margin:0}ul.t li{margin-bottom:5px;font-size:15px}
 .nav{display:flex;justify-content:space-between;gap:10px;padding:0 22px 22px;flex-wrap:wrap}
 </style>
 <footer><div class="w">
-  <p>Faculty of Engineering &amp; Technology, M S Ramaiah University of Applied Sciences · For 3rd-year B.Tech interdisciplinary projects and internships. WP and EA attributes follow the Washington Accord graduate attribute profiles used by NBA; programme outcomes PO1–PO12 follow the NBA list.</p>
+  <p>Faculty of Engineering &amp; Technology, M S Ramaiah University of Applied Sciences · For 3rd-year B.Tech interdisciplinary projects and internships. WP and EA attributes follow the Washington Accord graduate attribute profiles used by NBA; programme outcomes PO1–PO11 follow NBA's SAR format for Tier-I institutions (GAPC Version 4.0).</p>
   <p>Project briefs are starting points: mentors may adjust scope, data sources and partner organisations before teams begin.</p>
 </div></footer>
 
@@ -225,7 +227,7 @@ ul.t{padding-left:18px;margin:0}ul.t li{margin-bottom:5px;font-size:15px}
 const D={ME:'Mechanical',AE:'Aerospace',CE:'Civil',CS:'Computer Science',EC:'Electronics & Comm.',EE:'Electrical',SC:'Science (Phy/Chem/Maths)'};
 const DK=Object.keys(D);
 const WPN={1:['Depth of knowledge','Cannot be resolved without in-depth engineering knowledge at the forefront of the discipline(s).'],2:['Conflicting requirements','Wide-ranging or conflicting technical, engineering and other issues.'],3:['Depth of analysis','No obvious solution; needs abstract thinking and originality to formulate suitable models.'],4:['Familiarity of issues','Involves infrequently encountered issues.'],5:['Codes & standards','Lies partly outside problems covered by standards and codes of practice.'],6:['Stakeholders','Diverse groups of stakeholders with widely varying needs.'],7:['Interdependence','High-level problem made of many interdependent component parts or sub-problems.']};
-const PO=['Engineering knowledge','Problem analysis','Design/development of solutions','Investigation of complex problems','Modern tool usage','Engineer and society','Environment and sustainability','Ethics','Individual and teamwork','Communication','Project management and finance','Life-long learning'];
+const PO=[['Engineering knowledge','WK1–WK4'],['Problem analysis','WK1–WK4'],['Design/development of solutions','WK5'],['Conduct investigations of complex problems','WK8'],['Engineering tool usage','WK2, WK6'],['The engineer and the world','WK1, WK5, WK7'],['Ethics','WK9'],['Individual and collaborative team work',''],['Communication',''],['Project management and finance',''],['Life-long learning','WK8']];
 const P=[
 {id:'cold-chain',t:'Solar cold room for farm produce',th:'Energy & agriculture',m:'PI',d:['ME','EE','EC','CS','CE','SC'],sdg:'2, 7, 12',
 s:'Smallholder vegetable growers near Kolar lose 25–30% of tomatoes before sale. Design a 5-tonne, off-grid cold room that holds 4–8 °C through two cloudy days, costs under ₹6 lakh, and is run by a farmer cooperative with a phone.',
@@ -396,7 +398,7 @@ $('clr').onclick=()=>{st.q=st.th=st.mode='';$('q').value='';$('fTheme').value=''
 /* detail */
 let cur=-1,lastFocus=null;
 function brief(p,i){
-  return `Project ${i+1}: ${p.t}\nTheme: ${p.th} | Disciplines: ${p.d.map(k=>D[k]).join(', ')} | SDG ${p.sdg}\n\nProblem\n${p.s}\n\nWhy it is a complex engineering problem\n${p.wp.map((w,n)=>`WP${n+1} ${WPN[n+1][0]}: ${w}`).join('\n')}\n\nDiscipline roles\n${p.d.map(k=>`${D[k]}: ${p.r[k]}`).join('\n')}\n\nDeliverables\n${p.dl.map(x=>'- '+x).join('\n')}\n\nTools: ${p.tools}\nCodes/standards: ${p.std}\nInternship: ${p.in}\nPOs: PO1–PO12 (see rubric)`}
+  return `Project ${i+1}: ${p.t}\nTheme: ${p.th} | Disciplines: ${p.d.map(k=>D[k]).join(', ')} | SDG ${p.sdg}\n\nProblem\n${p.s}\n\nWhy it is a complex engineering problem\n${p.wp.map((w,n)=>`WP${n+1} ${WPN[n+1][0]}: ${w}`).join('\n')}\n\nDiscipline roles\n${p.d.map(k=>`${D[k]}: ${p.r[k]}`).join('\n')}\n\nDeliverables\n${p.dl.map(x=>'- '+x).join('\n')}\n\nTools: ${p.tools}\nCodes/standards: ${p.std}\nInternship: ${p.in}\nPOs: PO1–PO11 per NBA GAPC v4.0 (see rubric)`}
 function openP(i){
   const p=P[i];cur=i;lastFocus=document.activeElement;
   $('pd').innerHTML=`<div class="pdh"><div class="ch" style="margin-bottom:8px"><span class="num">${i+1}</span><span class="meta">${esc(p.th)} · SDG ${esc(p.sdg)} · ${p.m.includes('I')?'Semester project or 8-week internship':'Semester project'}</span></div><h2 id="pdT">${esc(p.t)}</h2><div class="tags">${tags(p)}</div><button class="x" id="xb" aria-label="Close">×</button></div>
@@ -406,7 +408,7 @@ function openP(i){
   <div><h3>Who does what</h3>${p.d.map(k=>`<div class="role"><span style="background:var(--${k})"></span><div><b>${D[k]}:</b> ${esc(p.r[k])}</div></div>`).join('')}
   <div class="box"><b>Tools:</b> ${esc(p.tools)}</div><div class="box"><b>Codes &amp; standards:</b> ${esc(p.std)}</div>
   <div class="box"><b>Internship route:</b> ${esc(p.in)}</div>
-  <div class="box"><b>Outcomes assessed:</b> PO1–PO5 through the analysis and design work, PO6–PO8 through the stakeholder, sustainability and ethics review, PO9–PO12 through teamwork, reviews and the project plan.</div></div></div>
+  <div class="box"><b>Outcomes assessed (NBA GAPC v4.0):</b> PO1–PO5 through the analysis, design, investigation and tool work; PO6 The engineer and the world and PO7 Ethics through the stakeholder, sustainability and ethics review; PO8–PO11 through teamwork, communication, project management and finance, and reflection.</div></div></div>
   <div class="nav"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2" id="pv">← Previous</button><button class="btn2" id="nx">Next →</button></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="msg" id="cpm"></span><button class="btn2" id="cp">Copy brief</button><button class="btn" id="go">Register for this project</button></div></div>`;
   $('ov').classList.add('on');document.body.style.overflow='hidden';$('ov').scrollTop=0;
   $('xb').onclick=closeP;$('pv').onclick=()=>openP((i-1+P.length)%P.length);$('nx').onclick=()=>openP((i+1)%P.length);
@@ -451,9 +453,10 @@ const RB=[['Problem definition and requirements conflict matrix','1, 2, 6',15,'E
 ['Depth of analysis and modelling','1, 2, 4',20,'Discipline models coupled and validated; assumptions and uncertainty stated.','Separate calculations per discipline, not integrated.'],
 ['Design and integration','3, 5',20,'Integrated design meets the key requirements, with tools used appropriately and interfaces specified.','Partial design; interfaces between subsystems unclear.'],
 ['Verification and validation','4, 5',15,'Test or simulation plan executed; results compared with predictions and gaps explained.','Results reported without comparison to predictions.'],
-['Codes, safety, sustainability and ethics','6, 7, 8',10,'Applicable codes cited, gaps beyond codes argued, life-cycle and social impact assessed.','Codes listed without application.'],
-['Teamwork and project management','9, 11',10,'Clear roles, logbook, budget and schedule tracked; peer review consistent.','Uneven contribution; schedule not tracked.'],
-['Communication and reflection','10, 12',10,'Report and demo clear to both specialists and stakeholders; lessons learnt documented.','Report readable only by one discipline.']];
+['Codes, safety, sustainability and ethics','6, 7',10,'Applicable codes cited, gaps beyond codes argued, life-cycle and social impact assessed.','Codes listed without application.'],
+['Teamwork, project management and finance','8, 10',10,'Clear roles, logbook, budget and schedule tracked; peer review consistent.','Uneven contribution; schedule not tracked.'],
+['Communication and reflection','9, 11',10,'Report and demo clear to both specialists and stakeholders; lessons learnt documented.','Report readable only by one discipline.']];
+$('pos').innerHTML=PO.map(([t,w],i)=>`<div><b>PO${i+1} ${t}</b><span>${w?'Knowledge profile '+w:'No WK mapping in the SAR'}</span></div>`).join('');
 $('rub').tBodies[0].innerHTML=RB.map(r=>`<tr><td><b>${r[0]}</b></td><td>PO ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
 
 /* registration */
