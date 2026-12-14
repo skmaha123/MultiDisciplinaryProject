@@ -9,8 +9,8 @@
 const COORD_CODE  = 'CHANGE-ME-coordinator';
 const MENTOR_CODE = 'CHANGE-ME-mentor';
 
-const COLS = ['interest', 'alloc', 'work', 'reviews'];
-const MAX_JSON = 45000;
+const COLS = ['interest', 'alloc', 'work', 'reviews', 'nbt', 'nbl', 'nbs'];
+const MAX_JSON = 48000;
 
 function sheet_(name, header) {
   const ss = SpreadsheetApp.getActive();

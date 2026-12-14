@@ -6,7 +6,7 @@ Portal for 3rd-year B.Tech interdisciplinary Complex Engineering Problem (CEP) p
 |---|---|---|
 | Projects | Everyone | Metro map and catalogue of 16 projects, full briefs with WP1–WP7 justification, team finder, CEP idea checker, 14-week plan, PO1–PO11 (NBA Tier-I, GAPC v4.0) and rubric |
 | Register | Team lead | Choose the project (first and second choice) and start immediately |
-| My team | Students | Carry out the project online: project-specific task plan for M1–M7, requirements conflict matrix (M2), starter engineering model for the chosen project (M3), milestone submissions, logbook, mentor feedback and marks |
+| My team | Students | Research notebook (objectives, literature review, methodology, simulation with runs and parameter sweeps, results, validation against reference data, prediction with uncertainty, conclusion) that compiles a downloadable report (.html / .doc). Also: project-specific task plan for M1–M7, requirements conflict matrix (M2), starter engineering model for the chosen project (M3), milestone submissions, logbook, mentor feedback and marks |
 | Mentor desk | Faculty mentors | Accept or return milestones, score the rubric at Review 1, Review 2 and Final (weighted 20 : 30 : 50) |
 | Coordinator | Coordinator | Confirm or change each team's project (cap per project), assign mentors, task and milestone progress, PO attainment, CSV export |
 
@@ -26,7 +26,7 @@ Portal for 3rd-year B.Tech interdisciplinary Complex Engineering Problem (CEP) p
    - Click **Deploy**, approve the permissions, and copy the **Web app URL** (ends in `/exec`).
 5. Open `config.js` and paste the URL into `API: "…"`.
 
-The sheet gets two tabs automatically: `data` (registrations, allocations, submissions, reviews) and `people` (names, roles and hashed PINs).
+The sheet gets two tabs automatically: `data` (registrations, allocations, submissions, reviews, notebooks) and `people` (names, roles and hashed PINs).
 If you edit `Code.gs` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 
 ## 2. Publish on GitHub Pages
