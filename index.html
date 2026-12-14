@@ -175,6 +175,8 @@ form input,form select,form textarea{width:100%;border:2px solid var(--line);bac
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;font-weight:700;min-height:44px}
 .btn2{background:none;border:2px solid var(--ink);border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
 .msg{font-size:15px;margin-top:10px}
+.gobox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:3px solid var(--CS);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.gob{text-decoration:none;display:inline-flex;align-items:center}
 .cnt{display:grid;grid-template-columns:28px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px;padding:5px 0}
 .cb{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.cb i{display:block;height:100%;background:var(--AE)}
 .list td{font-size:14px}
@@ -183,6 +185,7 @@ form input,form select,form textarea{width:100%;border:2px solid var(--line);bac
   <h2>Choose a project and start</h2>
   <div class="reg">
     <form id="rf">
+      <div class="gobox" id="rGo" hidden><div><b>Your project is ready</b><div id="rGoT" class="meta"></div></div><a class="btn gob" href="#workspace">Start my project →</a></div>
       <p class="mut" id="regnote">Connecting…</p>
       <label for="rTeam">Team name</label><input id="rTeam" maxlength="60" required>
       <label for="rMembers">Members and programmes</label><textarea id="rMembers" rows="3" maxlength="400" placeholder="e.g. Asha (ME), Rohan (CSE), Divya (CE), Karthik (ECE), Meera (EEE)"></textarea>
@@ -190,7 +193,7 @@ form input,form select,form textarea{width:100%;border:2px solid var(--line);bac
       <label for="rP2">Second choice</label><select id="rP2"></select>
       <label for="rMode">Mode</label><select id="rMode"><option value="P">Semester project</option><option value="I">Internship</option><option value="B">Project, then internship extension</option></select>
       <label for="rNote">Note to mentors</label><input id="rNote" maxlength="200">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="submit" id="rSave">Save registration</button><button class="btn2" type="button" id="rDel" hidden>Withdraw</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="submit" id="rSave">Register and start project</button><button class="btn2" type="button" id="rDel" hidden>Withdraw</button></div>
       <p class="msg" id="rMsg" aria-live="polite"></p>
     </form>
     <div>
@@ -559,7 +562,8 @@ async function list(){
   const tb=$('regs').tBodies[0];tb.innerHTML='';
   regs.forEach(r=>{const tr=tb.insertRow();[r.team,(ps[r.uid]&&ps[r.uid].name)||'Someone',pname(r.p1),pname(r.p2),{P:'Project',I:'Internship',B:'Both'}[r.mode]||'',r.members].forEach(v=>{tr.insertCell().textContent=v||''})});
   $('csv').onclick=async()=>{const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';const rows=[['Team','Registered by','First choice','Second choice','Mode','Members','Note']].concat(regs.map(r=>[r.team,(ps[r.uid]&&ps[r.uid].name)||'',pname(r.p1),pname(r.p2),r.mode,r.members,r.note]));try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));$('csvMsg').textContent='Copied '+regs.length+' rows'}catch(e){$('csvMsg').textContent='Copy blocked by the browser'}}}
-function fill(r){$('rTeam').value=r.team||'';$('rMembers').value=r.members||'';$('rP1').value=r.p1||'';$('rP2').value=r.p2||'';$('rMode').value=r.mode||'P';$('rNote').value=r.note||'';$('rDel').hidden=false;$('rSave').textContent='Update registration'}
+function showGo(r){$('rGo').hidden=false;$('rGoT').textContent=(r.team||'Your team')+' · '+pname(r.p1)}
+function fill(r){$('rTeam').value=r.team||'';$('rMembers').value=r.members||'';$('rP1').value=r.p1||'';$('rP2').value=r.p2||'';$('rMode').value=r.mode||'P';$('rNote').value=r.note||'';$('rDel').hidden=false;$('rSave').textContent='Update registration';showGo(r)}
 let filled=false;
 (async()=>{
   const tmo=setTimeout(()=>{if(!db)$('regnote').textContent='Sign in (top right) to register your team.'},10000);
@@ -578,10 +582,10 @@ $('rf').onsubmit=async e=>{e.preventDefault();if(!db||!me)return;
   if(!r.team||!r.p1){$('rMsg').textContent='Team name and first choice are needed.';return}
   if(r.p1===r.p2){$('rMsg').textContent='Choose two different projects.';return}
   $('rSave').disabled=true;$('rMsg').textContent='Saving…';
-  try{await db.doc('interest/'+me).set(r);filled=true;$('rDel').hidden=false;$('rSave').textContent='Update registration';$('rMsg').textContent='Saved: '+r.team+' → '+pname(r.p1)+'. Open My team to start.'}
+  try{await db.doc('interest/'+me).set(r);filled=true;$('rDel').hidden=false;$('rSave').textContent='Update registration';$('rMsg').textContent='Saved: '+r.team+' → '+pname(r.p1)+'. Opening your project…';showGo(r);setTimeout(()=>{location.hash='workspace'},700)}
   catch(err){$('rMsg').textContent='Not saved: sign in again or check your connection.'}
   $('rSave').disabled=false};
-$('rDel').onclick=async()=>{if(!db||!me)return;try{await db.doc('interest/'+me).delete();$('rf').reset();$('rDel').hidden=true;$('rSave').textContent='Save registration';$('rMsg').textContent='Registration withdrawn.'}catch(e){$('rMsg').textContent='Could not withdraw.'}};
+$('rDel').onclick=async()=>{if(!db||!me)return;try{await db.doc('interest/'+me).delete();$('rf').reset();$('rDel').hidden=true;$('rGo').hidden=true;$('rSave').textContent='Register and start project';$('rMsg').textContent='Registration withdrawn.'}catch(e){$('rMsg').textContent='Could not withdraw.'}};
 
 
 /* ===== project workspace ===== */
