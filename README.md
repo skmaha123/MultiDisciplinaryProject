@@ -5,10 +5,10 @@ Portal for 3rd-year B.Tech interdisciplinary Complex Engineering Problem (CEP) p
 | Tab | Who | What |
 |---|---|---|
 | Projects | Everyone | Metro map and catalogue of 16 projects, full briefs with WP1–WP7 justification, team finder, CEP idea checker, 14-week plan, PO1–PO11 (NBA Tier-I, GAPC v4.0) and rubric |
-| Register | Team lead | Team name, members, first and second choice, mode |
-| My team | Students | Milestones M1–M7 (summary + link), weekly logbook, mentor feedback and marks |
+| Register | Team lead | Choose the project (first and second choice) and start immediately |
+| My team | Students | Carry out the project online: project-specific task plan for M1–M7, requirements conflict matrix (M2), starter engineering model for the chosen project (M3), milestone submissions, logbook, mentor feedback and marks |
 | Mentor desk | Faculty mentors | Accept or return milestones, score the rubric at Review 1, Review 2 and Final (weighted 20 : 30 : 50) |
-| Coordinator | Coordinator | Allocate teams (manual or auto with a cap per project), assign mentors, progress table, PO attainment, CSV export |
+| Coordinator | Coordinator | Confirm or change each team's project (cap per project), assign mentors, task and milestone progress, PO attainment, CSV export |
 
 ## Files
 - `index.html` — the portal
@@ -40,8 +40,8 @@ Direct project links work, e.g. `…/cep-portal/#p-agri-uav`. Other views: `#reg
 1. You sign in as **Coordinator** with the coordinator code.
 2. Faculty sign in once as **Faculty mentor** with the mentor code, so you can find them by name.
 3. Team leads sign in as **Student** and register their teams.
-4. You allocate projects and mentors (Coordinator tab).
-5. Other team members sign in and join their allocated team on **My team**.
+4. Teams start work at once on their first choice; other members sign in and join their team on **My team**.
+5. You confirm projects and assign mentors on the **Coordinator** tab (mentors see teams once assigned).
 
 Everyone signs in with name, email and a 4–8 digit PIN chosen the first time. To reset a forgotten PIN, open Apps Script, run `resetPin("student@email")` from the editor, and the person chooses a new PIN at next sign-in.
 

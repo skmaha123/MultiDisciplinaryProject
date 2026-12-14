@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interdisciplinary CEP projects</title>
-<meta name="claude:search" content="A portal of interdisciplinary complex engineering problem projects and internships for third-year B.Tech students across mechanical, aerospace, civil, computer science, electronics, electrical and science. Students browse a metro-style map of projects, filter by discipline and theme, read full briefs with WP1–WP7 justification, roles, milestones and rubrics, check their own idea against the complex-problem attributes, register their team, then work in a team workspace with milestone submissions and a logbook, while mentors review and score the rubric and the coordinator allocates projects and tracks PO attainment.">
+<meta name="claude:search" content="A portal of interdisciplinary complex engineering problem projects and internships for third-year B.Tech students across mechanical, aerospace, civil, computer science, electronics, electrical and science. Students browse a metro-style map of projects, filter by discipline and theme, read full briefs with WP1–WP7 justification, roles, milestones and rubrics, check their own idea against the complex-problem attributes, register their team, then carry out the project online with milestone task plans, a conflict matrix, a starter engineering model for each project, submissions and a logbook, while mentors review and score the rubric and the coordinator allocates projects and tracks PO attainment.">
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -180,7 +180,7 @@ form input,form select,form textarea{width:100%;border:2px solid var(--line);bac
 .list td{font-size:14px}
 </style>
 <section id="register"><div class="w">
-  <h2>Register your team</h2>
+  <h2>Choose a project and start</h2>
   <div class="reg">
     <form id="rf">
       <p class="mut" id="regnote">Connecting…</p>
@@ -232,6 +232,22 @@ form input,form select,form textarea{width:100%;border:2px solid var(--line);bac
 .att{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;gap:10px;align-items:center;padding:6px 0;font-size:15px}
 .att .bb{height:18px;background:var(--soft);border-radius:5px;position:relative;overflow:hidden}.att .bb i{position:absolute;inset:0 auto 0 0;background:var(--AE)}
 .att .bb s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ME);left:60%}
+details.mx{border:2px solid var(--line);border-radius:12px;margin-top:10px;background:var(--card)}
+details.mx>summary{display:flex;gap:12px;align-items:center;padding:12px;cursor:pointer;list-style:none}
+details.mx>summary::-webkit-details-marker{display:none}
+details.mx .mk{width:52px;flex:none}.mxt{flex:1;display:flex;flex-direction:column}
+.mxb{padding:0 14px 14px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+.task input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--CS)}
+.task small{color:var(--mut)}
+.tool{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px 12px;margin-top:8px}
+.cin{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.ctab{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.ctab td{border-bottom:1px solid var(--line);padding:6px 4px}.ctab td:last-child{text-align:right}
+.cmx{border-collapse:collapse;font-size:14px}.cmx th,.cmx td{border:1px solid var(--line);padding:2px;text-align:center;min-width:44px}.cmx td.x{background:var(--line)}
+.cmx select{border:0;background:transparent;font-size:16px;min-height:36px;width:100%}
+ol.rq{margin:6px 0 0;padding-left:22px;font-size:15px}
+.subf{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 details.tm{border:2px solid var(--line);border-radius:14px;background:var(--card);margin-top:12px}
 details.tm summary{padding:14px 16px;cursor:pointer;font-weight:700;list-style-position:inside}
 details.tm>div{padding:0 16px 16px}
@@ -239,7 +255,7 @@ details.tm>div{padding:0 16px 16px}
 </style>
 <section class="vw" id="vWork" hidden><div class="w">
   <h2>My team workspace</h2>
-  <p class="lede">Submit each milestone, keep the team logbook, and see mentor feedback and marks for your team.</p>
+  <p class="lede">Carry out your project here: work through each milestone's tasks, use the conflict matrix and the starter engineering model, submit evidence, keep the logbook, and see mentor feedback and marks.</p>
   <div id="wBody"><p class="mut">Connecting…</p></div>
 </div></section>
 
@@ -251,13 +267,13 @@ details.tm>div{padding:0 16px 16px}
 
 <section class="vw" id="vCoord" hidden><div class="w">
   <h2>Coordinator</h2>
-  <p class="lede">Allocate registered teams to projects and mentors, then follow progress and programme-outcome attainment across the cohort.</p>
-  <div class="pane"><h3>Allocation</h3>
-    <div class="row" style="margin-bottom:10px"><label for="cap">Teams per project</label><input id="cap" class="f sm" type="number" min="1" max="10" value="3" style="max-width:100px"><button class="btn2" id="auto">Auto-allocate unallocated teams</button><span class="msg" id="autoMsg" aria-live="polite"></span></div>
-    <p class="mut" style="font-size:14px">Auto-allocation gives each team its first choice while that project has room, then its second choice. Mentors are added per team below; they must have signed in once as a faculty mentor.</p>
+  <p class="lede">Confirm each team's project, assign mentors, and follow task progress, milestones and programme-outcome attainment across the cohort.</p>
+  <div class="pane"><h3>Teams, projects and mentors</h3>
+    <div class="row" style="margin-bottom:10px"><label for="cap">Teams per project</label><input id="cap" class="f sm" type="number" min="1" max="10" value="3" style="max-width:100px"><button class="btn2" id="auto">Confirm remaining teams within the cap</button><span class="msg" id="autoMsg" aria-live="polite"></span></div>
+    <p class="mut" style="font-size:14px">Teams start on their first choice as soon as they register. Confirm each team (and change its project if needed), or confirm all remaining teams at once: each keeps its first choice while that project is under the cap, otherwise moves to its second choice. Mentors are added per team below; they must have signed in once as a faculty mentor.</p>
     <div id="cAlloc"></div>
   </div>
-  <div class="pane"><h3>Progress</h3><div class="kpis" id="cK"></div><div class="scroll"><table class="rub stack" id="cTab"><thead><tr><th>Team</th><th>Project</th><th>Mentors</th><th>Milestones</th><th>Last activity</th><th>R1</th><th>R2</th><th>Final</th><th>Marks /100</th></tr></thead><tbody></tbody></table></div>
+  <div class="pane"><h3>Progress</h3><div class="kpis" id="cK"></div><div class="scroll"><table class="rub stack" id="cTab"><thead><tr><th>Team</th><th>Project</th><th>Mentors</th><th>Tasks done</th><th>Milestones</th><th>Last activity</th><th>R1</th><th>R2</th><th>Final</th><th>Marks /100</th></tr></thead><tbody></tbody></table></div>
     <button class="btn2" id="cCsv" style="margin-top:12px">Copy marks as CSV</button> <span class="msg" id="cCsvM"></span></div>
   <div class="pane"><h3>PO attainment (NBA GAPC v4.0)</h3><p class="mut" style="font-size:14px">Each PO's attainment is the average percentage scored on the rubric criteria mapped to it, using the weighted review marks of every team reviewed so far. The red line marks the 60% target; the right column shows the share of teams at or above it.</p><div id="cPO"></div></div>
 </div></section>
@@ -477,7 +493,7 @@ function openP(i){
   <div class="box"><b>Tools:</b> ${esc(p.tools)}</div><div class="box"><b>Codes &amp; standards:</b> ${esc(p.std)}</div>
   <div class="box"><b>Internship route:</b> ${esc(p.in)}</div>
   <div class="box"><b>Outcomes assessed (NBA GAPC v4.0):</b> PO1–PO5 through the analysis, design, investigation and tool work; PO6 The engineer and the world and PO7 Ethics through the stakeholder, sustainability and ethics review; PO8–PO11 through teamwork, communication, project management and finance, and reflection.</div></div></div>
-  <div class="nav"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2" id="pv">← Previous</button><button class="btn2" id="nx">Next →</button></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="msg" id="cpm"></span><button class="btn2" id="cp">Copy brief</button><button class="btn" id="go">Register for this project</button></div></div>`;
+  <div class="nav"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2" id="pv">← Previous</button><button class="btn2" id="nx">Next →</button></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="msg" id="cpm"></span><button class="btn2" id="cp">Copy brief</button><button class="btn" id="go">Choose this project</button></div></div>`;
   $('ov').classList.add('on');document.body.style.overflow='hidden';$('ov').scrollTop=0;
   $('xb').onclick=closeP;$('pv').onclick=()=>openP((i-1+P.length)%P.length);$('nx').onclick=()=>openP((i+1)%P.length);
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(brief(p,i));$('cpm').textContent='Copied'}catch(e){$('cpm').textContent='Copy blocked by the browser'}};
@@ -551,7 +567,7 @@ let filled=false;
   clearTimeout(tmo);
   if(!db||!user){$('regnote').textContent='Sign in (top right) to register. You can still browse every project.';$('rSave').disabled=true;counts();return}
   try{me=await user.id();isOwner=!!(await user.isOwner())}catch(e){}
-  $('regnote').textContent='One registration per person; the team lead registers for the team. You can update or withdraw until mentors finalise allocations.';
+  $('regnote').textContent='The team lead registers once for the team and can start straight away on the first choice in My team. Other members join the team from My team.';
   if(isOwner)$('ownerbox').hidden=false;
   db.collection('interest').onSnapshot(s=>{regs=s.docs.map(d=>Object.assign({uid:d.id},d.data()));counts();list();renderWS();
     const mine=regs.find(r=>r.uid===me);if(mine&&!filled&&!s.metadata?.fromCache){fill(mine);filled=true}},
@@ -562,7 +578,7 @@ $('rf').onsubmit=async e=>{e.preventDefault();if(!db||!me)return;
   if(!r.team||!r.p1){$('rMsg').textContent='Team name and first choice are needed.';return}
   if(r.p1===r.p2){$('rMsg').textContent='Choose two different projects.';return}
   $('rSave').disabled=true;$('rMsg').textContent='Saving…';
-  try{await db.doc('interest/'+me).set(r);filled=true;$('rDel').hidden=false;$('rSave').textContent='Update registration';$('rMsg').textContent='Saved: '+r.team+' → '+pname(r.p1)}
+  try{await db.doc('interest/'+me).set(r);filled=true;$('rDel').hidden=false;$('rSave').textContent='Update registration';$('rMsg').textContent='Saved: '+r.team+' → '+pname(r.p1)+'. Open My team to start.'}
   catch(err){$('rMsg').textContent='Not saved: sign in again or check your connection.'}
   $('rSave').disabled=false};
 $('rDel').onclick=async()=>{if(!db||!me)return;try{await db.doc('interest/'+me).delete();$('rf').reset();$('rDel').hidden=true;$('rSave').textContent='Save registration';$('rMsg').textContent='Registration withdrawn.'}catch(e){$('rMsg').textContent='Could not withdraw.'}};
@@ -578,23 +594,130 @@ const MS=[['M1','Problem framing and stakeholder interviews','Week 2','Problem s
 ['M7','Final report and demo','Week 14 · Final review','Final report, demo video and poster']];
 const RV=[['R1','Review 1',.2],['R2','Review 2',.3],['F','Final',.5]];
 const CPO=RB.map(r=>r[1].split(',').map(x=>+x.trim()));
-let A={},WK={},RVW={},NM={},STG={},DR={};const STGT=new Set(),SM={};
+let A={},WK={},RVW={},NM={},STG={},DR={};const STGT=new Set(),SM={},WOPEN=new Set(),CRES={};
 const VIEWS={workspace:'vWork','mentor-desk':'vMentor',coordinator:'vCoord'};
 const pIdx=id=>P.findIndex(p=>p.id===id);
 const nm=i=>NM[i]||'…';
 const okLink=u=>/^https:\/\//i.test(u||'');
 const dt=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'–';
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
+const nf=(x,d=1)=>Number.isFinite(x)?(Math.abs(x)>=1000?Math.round(x).toLocaleString('en-IN'):x.toFixed(d)):'–';
+const DN=k=>D[k].split(' (')[0];
+
+/* ---- execution plan: project-specific tasks for each milestone ---- */
+function plan(p){
+  const first=p.s.split('. ')[0].replace(/\.$/,'');
+  return [
+  ['Rewrite the problem in your own words with 3–5 measurable targets. Start from: “'+first+'.”',
+   'Interview at least three stakeholders and record their needs. Stakeholders: '+p.wp[5],
+   'Agree discipline roles ('+p.d.map(DN).join(', ')+') and which WP attribute each discipline drives',
+   'Create the shared project folder or repository and put its link in the M1 submission'],
+  ['List numbered requirements, each with a target value and the stakeholder it comes from',
+   'Fill the conflict matrix below. Known tensions: '+p.wp[1],
+   'Record each trade-off decision, the reason, and who agreed to it',
+   'List the applicable codes ('+p.std+') and where the problem goes beyond them: '+p.wp[4]],
+  [...p.d.map(k=>DN(k)+': '+p.r[k]),
+   'Run the starter model below, save the baseline, then vary two inputs and note the sensitivity',
+   'Define the interface variables that couple the discipline models: '+p.wp[6],
+   'Deliverable: '+p.dl[0]],
+  ['Deliverable: '+p.dl[1],'Deliverable: '+p.dl[2],
+   'Build with the planned tools ('+p.tools+') and keep models and code under version control',
+   'Document the build with photos, CAD views or screenshots'],
+  ['Deliverable: '+p.dl[3],
+   'Compare test or simulation results with the M3 predictions and explain every gap above 10%',
+   'Hold a stakeholder review of the prototype or simulation and record the feedback'],
+  ['Deliverable: '+p.dl[4],'Estimate life-cycle cost and carbon footprint of your solution',
+   'Safety and ethics review, including the unusual issues: '+p.wp[3],
+   'State the contribution to SDG '+p.sdg+' with evidence'],
+  ['Final report with the WP1–WP7 justification and all milestone evidence','Demo video of at most 5 minutes',
+   'Poster for the project exhibition','Peer assessment of each member’s contribution']];
+}
+
+/* ---- starter engineering models, one per project ---- */
+const CALC={
+'cold-chain':{t:'Cold-room heat load, PV and storage sizing',i:[['A','Wall + roof area',120,'m²'],['U','Overall U-value',0.25,'W/m²K'],['To','Ambient temperature',35,'°C'],['Ti','Room setpoint',6,'°C'],['m','Produce loaded per day',1000,'kg'],['cp','Produce specific heat',3.9,'kJ/kgK'],['Tin','Produce entry temperature',28,'°C'],['cop','Refrigeration COP',2.2,''],['sun','Peak sun hours',4.5,'h/day'],['aut','Autonomy (cloudy days)',2,'days'],['dod','Battery depth of discharge',0.8,'']],
+ f:v=>{const tr=v.U*v.A*(v.To-v.Ti)*24/1000,pr=v.m*v.cp*(v.Tin-v.Ti)/3600,th=(tr+pr)*1.2,el=th/v.cop;
+  return [['Transmission load',tr,'kWh/day'],['Product pull-down load',pr,'kWh/day'],['Total thermal load (+20% infiltration, misc.)',th,'kWh/day'],['Compressor electricity',el,'kWh/day'],['PV array',el/(v.sun*0.75),'kWp'],['Battery for autonomy',el*v.aut/v.dod,'kWh'],['Or PCM bank (200 kJ/kg latent)',th*v.aut*3600/200,'kg']]},
+ n:'Compare the battery and PCM options on cost and mass: that is your WP2 trade-off.'},
+'bridge-twin':{t:'Damage detectability from natural frequency',i:[['L','Span',30,'m'],['E','Concrete modulus',32,'GPa'],['I','Section second moment',2.8,'m⁴'],['m','Mass per metre',16000,'kg/m'],['loss','Stiffness loss from damage',10,'%'],['tc','Frequency change per °C',0.15,'%/°C'],['dT','Daily temperature swing',15,'°C']],
+ f:v=>{const f1=Math.PI/(2*v.L*v.L)*Math.sqrt(v.E*1e9*v.I/v.m),dfp=(1-Math.sqrt(1-v.loss/100))*100,tp=v.tc*v.dT;
+  return [['First natural frequency, healthy',f1,'Hz'],['First natural frequency, damaged',f1*Math.sqrt(1-v.loss/100),'Hz'],['Frequency drop from damage',dfp,'%'],['Frequency change from temperature alone',tp,'%'],['Detectable without temperature compensation?',dfp>tp?'Yes':'No — compensate for temperature','']]},
+ n:'Simply supported Euler–Bernoulli beam. Your twin must separate damage from temperature effects.'},
+'agri-uav':{t:'Hover power, endurance and spray coverage',i:[['me','Empty mass',14,'kg'],['mp','Payload (liquid)',10,'kg'],['Dr','Rotor diameter',0.76,'m'],['n','Number of rotors',6,''],['FM','Rotor figure of merit',0.65,''],['eta','Motor + ESC efficiency',0.85,''],['Wh','Battery energy',1800,'Wh'],['use','Usable fraction',0.8,''],['tank','Tank volume',10,'L'],['rate','Spray rate',2,'L/min'],['sw','Swath width',4,'m'],['vs','Spray speed',5,'m/s']],
+ f:v=>{const W=(v.me+v.mp)*9.81,Ar=v.n*Math.PI*(v.Dr/2)**2,Pi=W**1.5/Math.sqrt(2*1.225*Ar),Pe=Pi/v.FM/v.eta,st=v.tank/v.rate;
+  return [['Disc loading',W/Ar,'N/m²'],['Electrical hover power at full payload',Pe/1000,'kW'],['Endurance at full payload',v.Wh*v.use*60/Pe,'min'],['Spray time per tank',st,'min'],['Area per tank',st*60*v.vs*v.sw/10000,'ha']]},
+ n:'Momentum theory. Check that endurance exceeds spray time plus transit and reserve.'},
+'microgrid':{t:'Battery size and payback for peak shaving',i:[['pk','Present peak demand',900,'kW'],['cut','Target peak reduction',25,'%'],['dur','Peak duration',3,'h'],['dod','Battery depth of discharge',0.9,''],['eff','Round-trip efficiency',0.9,''],['cost','Battery system cost',22000,'₹/kWh'],['dc','Demand charge',350,'₹/kVA/month'],['pf','Power factor',0.95,''],['arb','Tariff difference peak vs off-peak',3,'₹/kWh'],['cyc','Cycles per year',300,''],['ev','EV chargers',40,''],['evk','Charger rating',7.4,'kW'],['div','EV diversity factor',0.3,'']],
+ f:v=>{const ck=v.pk*v.cut/100,kwh=ck*v.dur/(v.dod*v.eff),cap=kwh*v.cost,s1=ck/v.pf*v.dc*12,s2=kwh*v.dod*v.eff*v.arb*v.cyc;
+  return [['Peak to shave',ck,'kW'],['Battery capacity',kwh,'kWh'],['Battery capital cost',cap/1e5,'₹ lakh'],['Demand-charge saving',s1/1e5,'₹ lakh/yr'],['Time-of-day saving',s2/1e5,'₹ lakh/yr'],['Simple payback',cap/(s1+s2),'years'],['Extra peak from EV charging',v.ev*v.evk*v.div,'kW']]},
+ n:'If payback exceeds battery life (~10 years), shift EV charging and use PV before adding storage.'},
+'flutter-rig':{t:'Divergence speed and frequency ratio of the wing section',i:[['c','Chord',0.15,'m'],['s','Span',0.6,'m'],['Ka','Torsional stiffness',12,'N·m/rad'],['e','Aero centre ahead of elastic axis',0.1,'× chord'],['CLa','Lift-curve slope',5.5,'/rad'],['Kh','Plunge stiffness',2500,'N/m'],['mw','Wing mass',0.8,'kg'],['Ia','Pitch inertia about elastic axis',0.0012,'kg·m²'],['Vt','Tunnel maximum speed',30,'m/s']],
+ f:v=>{const S=v.c*v.s,VD=Math.sqrt(2*v.Ka/(1.225*S*v.e*v.c*v.CLa)),fh=Math.sqrt(v.Kh/v.mw)/(2*Math.PI),fa=Math.sqrt(v.Ka/v.Ia)/(2*Math.PI);
+  return [['Divergence speed',VD,'m/s'],['Plunge frequency',fh,'Hz'],['Pitch frequency',fa,'Hz'],['Frequency ratio fh/fα',fh/fa,''],['Divergence within tunnel range?',VD<v.Vt?'Yes — reduce stiffness margin carefully':'No — soften Kα or move the elastic axis','']]},
+ n:'Flutter usually appears below divergence as fh/fα approaches 1. Use the Theodorsen model in M3 for the flutter boundary.'},
+'flood-warning':{t:'Peak runoff and warning lead time',i:[['C','Runoff coefficient',0.8,''],['i','Rainfall intensity',60,'mm/h'],['Aha','Catchment area',250,'ha'],['cap','Drain capacity',25,'m³/s'],['tc','Time of concentration',50,'min'],['del','Detection + messaging delay',8,'min'],['tgt','Target warning time',45,'min']],
+ f:v=>{const Q=v.C*v.i*v.Aha/360,lead=v.tc-v.del;
+  return [['Peak runoff (rational method)',Q,'m³/s'],['Demand / drain capacity',Q/v.cap,''],['Drain overflows?',Q>v.cap?'Yes':'No',''],['Available warning time',lead,'min'],['Meets target?',lead>=v.tgt?'Yes':'No — add upstream gauges or nowcasting','']]},
+ n:'Rational method Q = CiA/360 suits small urban catchments; calibrate with SWMM in M3.'},
+'emg-hand':{t:'Battery life, mass budget and EMG data rate',i:[['nm','Motors',5,''],['pm','Power per motor when moving',1.5,'W'],['duty','Motor duty cycle',15,'%'],['pe','Electronics power',0.35,'W'],['wh','Battery energy',14.8,'Wh'],['fr','Frame and fingers',190,'g'],['mg','Mass per motor',20,'g'],['bg','Battery mass',90,'g'],['eg','Electronics mass',35,'g'],['mt','Mass target',450,'g'],['ch','EMG channels',8,''],['fs','Sampling rate',1000,'Hz'],['bits','Resolution',16,'bit']],
+ f:v=>{const pa=v.nm*v.pm*v.duty/100+v.pe,ms=v.fr+v.nm*v.mg+v.bg+v.eg;
+  return [['Average power',pa,'W'],['Battery life',v.wh*0.9/pa,'h'],['Total mass',ms,'g'],['Mass margin',v.mt-ms,'g'],['EMG data rate',v.ch*v.fs*v.bits/1000,'kbit/s']]},
+ n:'A full day needs about 12–16 h of use. Trade motor duty against grip speed and battery mass.'},
+'h2-powertrain':{t:'Fuel-cell hybrid endurance',i:[['m','Take-off mass',22,'kg'],['sp','Specific hover power',170,'W/kg'],['cr','Cruise power factor',0.8,''],['aux','Auxiliary power',60,'W'],['h2','Hydrogen on board',0.15,'kg'],['eff','Fuel-cell system efficiency',0.5,''],['pf','Peak-to-average power ratio',1.6,''],['base','Present battery endurance',25,'min']],
+ f:v=>{const pa=v.m*v.sp*v.cr+v.aux,E=v.h2*33330*v.eff,en=E/pa*60;
+  return [['Average electrical power',pa/1000,'kW'],['Usable electrical energy from H₂',E,'Wh'],['Endurance',en,'min'],['Improvement over battery',en/v.base,'×'],['Battery needed for peaks',pa*(v.pf-1)/1000,'kW'],['H₂ needed for 90 min',90/60*pa/(33330*v.eff),'kg']]},
+ n:'LHV of hydrogen 33.3 kWh/kg. Tank mass grows with H₂ stored: iterate the take-off mass.'},
+'cubesat':{t:'Orbit power budget and UHF link margin',i:[['h','Orbit altitude',500,'km'],['Ap','Sun-facing panel area',0.06,'m²'],['ec','Cell efficiency',0.28,''],['cs','Average sun-angle factor',0.6,''],['ld','Average load',4.5,'W'],['bw','Battery energy',20,'Wh'],['f','Downlink frequency',437,'MHz'],['pt','Transmit power',1,'W'],['d','Maximum slant range',2000,'km'],['gt','Satellite antenna gain',2,'dBi'],['gr','Ground antenna gain',14,'dBi'],['ls','Other losses',4,'dB'],['rb','Data rate',9600,'bit/s'],['ts','Ground system noise temperature',600,'K'],['req','Required Eb/N0',10,'dB']],
+ f:v=>{const r=6371+v.h,T=2*Math.PI*Math.sqrt(r**3/398600)/60,ef=Math.asin(6371/r)/Math.PI,g=1361*v.Ap*v.ec*v.cs,avg=g*(1-ef)*0.85,
+   fs=20*Math.log10(v.d)+20*Math.log10(v.f)+32.44,pr=10*Math.log10(v.pt)+v.gt+v.gr-fs-v.ls,eb=pr+228.6-10*Math.log10(v.ts)-10*Math.log10(v.rb);
+  return [['Orbital period',T,'min'],['Eclipse duration (worst case)',T*ef,'min'],['Power in sunlight',g,'W'],['Orbit-average power generated',avg,'W'],['Power margin',avg-v.ld,'W'],['Battery depth of discharge in eclipse',v.ld*T*ef/60/v.bw*100,'%'],['Free-space path loss',fs,'dB'],['Eb/N0 received',eb,'dB'],['Link margin',eb-v.req,'dB']]},
+ n:'Circular orbit, sun in the orbit plane (longest eclipse). Keep eclipse depth of discharge below about 20% for battery life.'},
+'air-traffic':{t:'Optimum signal cycle (Webster)',i:[['q1','Critical flow, phase 1',600,'veh/h'],['q2','Critical flow, phase 2',450,'veh/h'],['q3','Critical flow, phase 3',350,'veh/h'],['S','Saturation flow per phase',1800,'veh/h'],['lt','Lost time per phase',4,'s']],
+ f:v=>{const y=[v.q1,v.q2,v.q3].map(q=>q/v.S),Y=y.reduce((a,b)=>a+b,0),L=3*v.lt;if(Y>=0.95)return [['Sum of flow ratios Y',Y,''],['Junction is oversaturated','Reduce demand or add lanes','']];
+  const C=(1.5*L+5)/(1-Y);return [['Sum of flow ratios Y',Y,''],['Optimum cycle length',C,'s'],...y.map((yi,i)=>['Effective green, phase '+(i+1),(C-L)*yi/Y,'s'])]},
+ n:'Webster’s cycle minimises delay. Your exposure-aware controller will trade some delay for lower idling near bus stops.'},
+'printed-house':{t:'Wall thermal lag and cement-carbon saving',i:[['d','Wall thickness',0.2,'m'],['k','Conductivity of printed mix',1.0,'W/mK'],['rho','Density',2100,'kg/m³'],['c','Specific heat',900,'J/kgK'],['Tm','Mean outdoor temperature',30,'°C'],['Ta','Daily outdoor amplitude',8,'°C'],['g','Rise from internal gains',1.5,'°C'],['cem','Cement content',450,'kg/m³'],['by','Cement replaced by by-products',30,'%'],['vol','Printed wall volume',12,'m³']],
+ f:v=>{const a=v.k/(v.rho*v.c),x=v.d*Math.sqrt(Math.PI/(a*86400)),fdec=Math.exp(-x);
+  return [['Decrement factor',fdec,''],['Time lag',x/(2*Math.PI)*24,'h'],['Estimated indoor peak',v.Tm+fdec*v.Ta+v.g,'°C'],['Meets 32 °C target?',v.Tm+fdec*v.Ta+v.g<=32?'Yes':'No — add a cavity or insulation',''],['Cement saved',v.vol*v.cem*v.by/100,'kg'],['CO₂ avoided (≈0.8 kg per kg cement)',v.vol*v.cem*v.by/100*0.8,'kg']]},
+ n:'Periodic heat conduction in a thick homogeneous wall; surface resistances and ventilation are ignored. Refine with EnergyPlus.'},
+'ev-battery':{t:'Pack heat generation and coolant flow',i:[['S','Cells in series',20,''],['Pp','Cells in parallel',30,''],['ah','Cell capacity',4.8,'Ah'],['vc','Cell voltage',3.6,'V'],['cr','Charge rate',1,'C'],['rc','Cell internal resistance',18,'mΩ'],['dT','Allowed coolant temperature rise',5,'K'],['cp','Coolant specific heat',3500,'J/kgK'],['rho','Coolant density',1060,'kg/m³']],
+ f:v=>{const I=v.cr*v.Pp*v.ah,R=v.rc/1000*v.S/v.Pp,Q=I*I*R,fl=Q/(v.cp*v.dT);
+  return [['Pack energy',v.S*v.Pp*v.ah*v.vc/1000,'kWh'],['Pack current',I,'A'],['Pack resistance',R*1000,'mΩ'],['Heat generated',Q,'W'],['Heat per cell',Q/(v.S*v.Pp),'W'],['Coolant flow needed',fl/v.rho*60000,'L/min']]},
+ n:'Joule heating only; entropic heat adds 10–30% at high state of charge.'},
+'factory-twin':{t:'Bearing fault frequencies and time to alarm',i:[['rpm','Shaft speed',2950,'rpm'],['nb','Rolling elements',9,''],['db','Ball diameter',7.94,'mm'],['Dp','Pitch diameter',39,'mm'],['ph','Contact angle',0,'°'],['vn','Vibration now (RMS)',3.2,'mm/s'],['vr','Rise per week',0.15,'mm/s'],['va','Alarm level',7.1,'mm/s']],
+ f:v=>{const fr=v.rpm/60,r=v.db/v.Dp*Math.cos(v.ph*Math.PI/180),z=v.vn<=1.12?'A — good':v.vn<=2.8?'B — acceptable':v.vn<=7.1?'C — plan maintenance':'D — damage likely';
+  return [['Shaft frequency',fr,'Hz'],['Outer-race fault frequency (BPFO)',v.nb/2*fr*(1-r),'Hz'],['Inner-race fault frequency (BPFI)',v.nb/2*fr*(1+r),'Hz'],['Ball spin frequency (BSF)',v.Dp/(2*v.db)*fr*(1-r*r),'Hz'],['Severity zone (ISO 10816, class II)',z,''],['Weeks to alarm at present trend',(v.va-v.vn)/v.vr,'weeks']]},
+ n:'Look for these frequencies in the envelope spectrum; a linear trend is your first remaining-useful-life estimate.'},
+'biogas':{t:'Biogas yield, energy and digester size',i:[['w','Food waste per day',600,'kg'],['ts','Total solids',20,'%'],['vs','Volatile solids (of TS)',90,'%'],['y','Methane yield',0.4,'m³/kg VS'],['ch','Methane in biogas',60,'%'],['ge','Generator efficiency',0.3,''],['hrt','Hydraulic retention time',25,'days'],['dil','Water added per kg waste',1,'kg']],
+ f:v=>{const VS=v.w*v.ts/100*v.vs/100,ch4=VS*v.y,MJ=ch4*35.8;
+  return [['Volatile solids fed',VS,'kg/day'],['Methane',ch4,'m³/day'],['Biogas',ch4/(v.ch/100),'m³/day'],['LPG equivalent',MJ/46,'kg/day'],['Electricity if used in a genset',MJ*v.ge/3.6,'kWh/day'],['Digester working volume',v.w*(1+v.dil)/1000*v.hrt,'m³']]},
+ n:'Methane LHV 35.8 MJ/m³, LPG 46 MJ/kg. Measure TS and VS of your own waste in M1–M2.'},
+'med-drone':{t:'Delivery radius and cold-box ice requirement',i:[['v','Cruise speed',20,'m/s'],['en','Endurance with payload',60,'min'],['res','Reserve',20,'%'],['far','Farthest health centre',25,'km'],['Ab','Cold-box surface area',0.25,'m²'],['U','Box U-value',0.8,'W/m²K'],['To','Ambient temperature',35,'°C'],['Ti','Cargo temperature',5,'°C'],['hd','Handling time',15,'min']],
+ f:v=>{const us=v.en*(1-v.res/100),R=v.v*60*us/2/1000,ow=v.far*1000/v.v/60,Q=v.U*v.Ab*(v.To-v.Ti),ice=Q*(ow+v.hd)*60/334000*1.5;
+  return [['Usable flight time',us,'min'],['Out-and-back radius',R,'km'],['Reaches farthest centre?',R>=v.far?'Yes':'No — add a relay pad or larger battery',''],['One-way flight time',ow,'min'],['Heat leak into box',Q,'W'],['Ice packs needed (×1.5 margin)',ice,'kg']]},
+ n:'Wind and climb reduce range: apply your terrain and weather data in M3.'},
+'water-leak':{t:'Leak flow, water loss and pressure management',i:[['dm','Leak opening diameter',5,'mm'],['cd','Discharge coefficient',0.6,''],['hh','Pressure head',20,'m'],['nl','Number of leaks in zone',40,''],['hr','Supply hours per day',6,'h'],['tar','Water tariff',40,'₹/kL'],['red','Pressure reduction by PRV',20,'%'],['n1','Leakage exponent N1',1.0,'']],
+ f:v=>{const a=Math.PI*(v.dm/2000)**2,q=v.cd*a*Math.sqrt(2*9.81*v.hh),day=q*3600*v.hr*v.nl,sv=1-(1-v.red/100)**v.n1;
+  return [['Flow per leak',q*60000,'L/min'],['Water lost per day',day,'kL'],['Revenue lost per year',day*365*v.tar/1e5,'₹ lakh'],['Leakage cut by pressure reduction',sv*100,'%'],['Water saved per day',day*sv,'kL']]},
+ n:'Orifice equation with the FAVAD exponent N1 (0.5 rigid holes to 1.5 flexible cracks).'}
+};
+
+/* ---- team identity: a team exists as soon as its lead registers ---- */
+function teamIds(){return [...new Set(regs.map(r=>r.uid).concat(Object.keys(A)))]}
+function info(t){const r=regs.find(x=>x.uid===t)||{},a=A[t]||{};return {team:a.team||r.team||'Team',project:a.project||r.p1||'',mode:a.mode||r.mode||'P',mentors:a.mentors||[],members:r.members||'',confirmed:!!A[t]}}
 async function names(ids){
   const miss=[...new Set(ids)].filter(i=>i&&!(i in NM));if(!miss.length||!user)return;
   miss.forEach(i=>NM[i]='…');
   let ps={};try{ps=await user.profiles(miss)}catch(e){}
   miss.forEach(i=>NM[i]=(ps&&ps[i]&&ps[i].name)||'Someone');renderWS()}
-function myTeam(){if(!me)return null;if(A[me])return me;const w=WK[me];return w&&w.team&&A[w.team]?w.team:null}
+function myTeam(){if(!me)return null;if(regs.some(r=>r.uid===me)||A[me])return me;const w=WK[me];return w&&w.team&&teamIds().includes(w.team)?w.team:null}
 function members(t){return [t,...Object.keys(WK).filter(u=>u!==t&&WK[u].team===t)]}
-function teamSubs(t){const o={};members(t).forEach(u=>{const s=(WK[u]||{}).subs||{};for(const k in s)if(!o[k]||s[k].at>o[k].at)o[k]=Object.assign({by:u},s[k])});return o}
+function latestMap(t,f){const o={};members(t).forEach(u=>{const s=(WK[u]||{})[f]||{};for(const k in s)if(s[k]&&(!o[k]||s[k].at>o[k].at))o[k]=Object.assign({by:u},s[k])});return o}
+const teamSubs=t=>latestMap(t,'subs'),teamTasks=t=>latestMap(t,'tasks');
+function teamLatest(t,f){let b=null;members(t).forEach(u=>{const v=(WK[u]||{})[f];if(v&&v.at&&(!b||v.at>b.at))b=Object.assign({by:u},v)});return b}
 function teamLogs(t){return members(t).flatMap(u=>((WK[u]||{}).logs||[]).map(l=>Object.assign({by:u},l))).sort((a,b)=>b.at-a.at)}
-const mentorsOf=t=>(A[t]&&A[t].mentors)||[];
+const mentorsOf=t=>info(t).mentors;
+function taskStats(t){const p=P[pIdx(info(t).project)];if(!p)return {done:0,all:0};const pl=plan(p),tk=teamTasks(t);let d=0,n=0;pl.forEach((L,mi)=>L.forEach((_,i)=>{n++;const x=tk[MS[mi][0]+'.'+i];if(x&&x.d)d++}));return {done:d,all:n}}
 function teamRev(t){
   const out={R1:[],R2:[],F:[]},ms={};
   mentorsOf(t).forEach(u=>{const r=((RVW[u]||{}).t||{})[t];if(!r)return;
@@ -612,11 +735,18 @@ function msState(t){const s=teamSubs(t),{ms}=teamRev(t);return MS.map(([k])=>{co
   if(m&&sub&&m.at>=sub.at)return {k,sub,m,st:m.st==='ok'?'ok':'rw'};return {k,sub,m,st:sub?'sub':''}})}
 async function saveWork(mut){const c=clone(WK[me]);mut(c);c.at=Date.now();await db.doc('work/'+me).set(c)}
 async function saveRev(mut){const c=clone(RVW[me]);c.t=c.t||{};mut(c);c.at=Date.now();await db.doc('reviews/'+me).set(c)}
-function keepDrafts(root){root.querySelectorAll('[id]').forEach(el=>{if(DR[el.id]!=null&&'value' in el&&!el.value)el.value=DR[el.id]})}
-function busy(root){const a=document.activeElement;return root.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
+function keepDrafts(root){root.querySelectorAll('[id]').forEach(el=>{if(DR[el.id]!=null&&'value' in el&&el.type!=='checkbox'&&!el.value)el.value=DR[el.id]})}
+function busy(root){const a=document.activeElement;return root.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox'}
 function guarded(id,fn){const v=$(id);if(v.hidden)return;if(busy(v)){v.dataset.dirty='1';return}v.dataset.dirty='';fn();keepDrafts(v)}
-['vWork','vMentor','vCoord'].forEach(id=>{const v=$(id);v.addEventListener('input',e=>{if(e.target.id)DR[e.target.id]=e.target.value});v.addEventListener('focusout',()=>setTimeout(()=>{if(v.dataset.dirty&&!busy(v))renderWS()},0))});
+['vWork','vMentor','vCoord'].forEach(id=>{const v=$(id);v.addEventListener('input',e=>{if(e.target.id&&e.target.type!=='checkbox')DR[e.target.id]=e.target.value});v.addEventListener('focusout',()=>setTimeout(()=>{if(v.dataset.dirty&&!busy(v))renderWS()},0))});
 const msg=(el,t)=>{if(el)el.textContent=t};
+const NOSAVE='Not saved: sign in again or check your connection.';
+
+/* ---- shared renderers ---- */
+function subHTML(x){return x.sub?`<div class="subv">${esc(x.sub.txt)}${okLink(x.sub.link)?`\n<a href="${esc(x.sub.link)}" target="_blank" rel="noopener">${esc(x.sub.link)}</a>`:''}</div><div class="meta">Submitted ${dt(x.sub.at)} by ${esc(nm(x.sub.by))}</div>`:''}
+function calcTable(c){if(!c||!c.out)return '';return `<table class="ctab"><tbody>${c.out.map(o=>`<tr><td>${esc(o[0])}</td><td><b>${typeof o[1]==='number'?nf(o[1],o[1]<10?2:1):esc(o[1])}</b> ${esc(o[2]||'')}</td></tr>`).join('')}</tbody></table><div class="meta">Saved ${dt(c.at)} by ${esc(nm(c.by))}</div>`}
+function cmSummary(cm){if(!cm||!cm.reqs)return '';const n=Object.values(cm.cells||{}).filter(v=>v==='-').length,s=Object.values(cm.cells||{}).filter(v=>v==='+').length;
+  return `<div class="meta">${cm.reqs.filter(Boolean).length} requirements · ${n} conflicts · ${s} synergies · saved ${dt(cm.at)} by ${esc(nm(cm.by))}</div><ol class="rq">${cm.reqs.filter(Boolean).map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`}
 
 /* ---- student workspace ---- */
 function renderWork(){
@@ -624,60 +754,97 @@ function renderWork(){
   if(!db){b.innerHTML='<p class="mut">Sign in (top right) to use the team workspace.</p>';return}
   const t=myTeam();
   if(!t){
-    const mine=regs.find(r=>r.uid===me),list=Object.keys(A);
-    b.innerHTML=`<div class="pane">${mine?`<p><b>${esc(mine.team)}</b> is registered and waiting for allocation by the coordinator.</p>`:'<p>You are not in a team yet. Team leads register on the Projects page; other members join their team here once it has been allocated.</p>'}
-    ${list.length?`<label for="jt" style="font-weight:600">Join an allocated team</label><div class="row" style="margin-top:6px"><select id="jt" class="f sm"><option value="">Choose your team</option>${list.map(u=>`<option value="${esc(u)}">${esc(A[u].team)} — ${esc((P[pIdx(A[u].project)]||{}).t||'')}</option>`).join('')}</select><button class="btn" id="jb">Join team</button></div><p class="msg" id="jm"></p>`:'<p class="mut">No teams have been allocated yet.</p>'}</div>`;
-    const jb=$('jb');if(jb)jb.onclick=async()=>{const v=$('jt').value;if(!v)return;try{await saveWork(c=>c.team=v);msg($('jm'),'Joined.')}catch(e){msg($('jm'),'Not saved: sign in again or check your connection.')}};
+    const list=teamIds();
+    b.innerHTML=`<div class="pane"><p>You are not in a team yet. A team lead chooses the project on the <a href="#register">Register</a> tab and can start at once; other members join that team here.</p>
+    ${list.length?`<label for="jt" style="font-weight:600">Join your team</label><div class="row" style="margin-top:6px"><select id="jt" class="f sm"><option value="">Choose your team</option>${list.map(u=>{const I=info(u);return `<option value="${esc(u)}">${esc(I.team)} — ${esc((P[pIdx(I.project)]||{}).t||'')}</option>`}).join('')}</select><button class="btn" id="jb">Join team</button></div><p class="msg" id="jm"></p>`:'<p class="mut">No teams have registered yet.</p>'}</div>`;
+    const jb=$('jb');if(jb)jb.onclick=async()=>{const v=$('jt').value;if(!v)return;try{await saveWork(c=>c.team=v);msg($('jm'),'Joined.')}catch(e){msg($('jm'),NOSAVE)}};
     return}
-  const a=A[t],pi=pIdx(a.project),p=P[pi]||{t:'Project not found'},S=msState(t),done=S.filter(x=>x.st==='ok').length,subm=S.filter(x=>x.st).length,mem=members(t),reg=regs.find(r=>r.uid===t),mk=marks(t),{out}=teamRev(t);
-  names(mem.concat(mentorsOf(t)));
+  const I=info(t),pi=pIdx(I.project),p=P[pi];
+  if(!p){b.innerHTML='<div class="pane"><p>Your team has no project yet. Choose one on the <a href="#register">Register</a> tab.</p></div>';return}
+  const S=msState(t),done=S.filter(x=>x.st==='ok').length,mem=members(t),mk=marks(t),{out}=teamRev(t),PL=plan(p),TK=teamTasks(t),TS=taskStats(t),calc=teamLatest(t,'calc'),cm=teamLatest(t,'cm'),C=CALC[p.id];
+  names(mem.concat(mentorsOf(t),calc?[calc.by]:[],cm?[cm.by]:[]));
+  const cur=S.findIndex(x=>x.st!=='ok');if(!WOPEN.size&&cur>=0)WOPEN.add(MS[cur][0]);
   const logs=teamLogs(t);
-  b.innerHTML=`<div class="pane"><div class="row" style="justify-content:space-between"><div><div class="meta">${esc(a.team)} · ${({P:'Semester project',I:'Internship',B:'Project with internship extension'})[a.mode]||'Project'}</div><h3 style="margin:4px 0">${pi>=0?(pi+1)+'. ':''}${esc(p.t)}</h3></div>${pi>=0?`<button class="btn2" id="wOpen">Open brief</button>`:''}</div>
-   <div class="meta" style="margin-top:6px">Mentors: ${mentorsOf(t).map(nm).map(esc).join(', ')||'not assigned yet'} · Members on this page: ${mem.map(nm).map(esc).join(', ')}</div>
-   ${reg&&reg.members?`<div class="meta">Registered members: ${esc(reg.members)}</div>`:''}
-   <div class="prog" title="${done} of 7 accepted"><i style="width:${done/7*100}%"></i></div><div class="meta">${subm} of 7 milestones submitted · ${done} accepted${mk.total!=null?` · Marks so far ${mk.total.toFixed(1)} / 100`:''}</div>
+  b.innerHTML=`<div class="pane"><div class="row" style="justify-content:space-between"><div><div class="meta">${esc(I.team)} · ${({P:'Semester project',I:'Internship',B:'Project with internship extension'})[I.mode]||'Project'}${I.confirmed?' · confirmed by coordinator':' · started by team'}</div><h3 style="margin:4px 0">${pi+1}. ${esc(p.t)}</h3></div><button class="btn2" id="wOpen">Open brief</button></div>
+   <div class="meta" style="margin-top:6px">Mentors: ${mentorsOf(t).map(nm).map(esc).join(', ')||'to be assigned by the coordinator'} · Members on this page: ${mem.map(nm).map(esc).join(', ')}</div>
+   ${I.members?`<div class="meta">Registered members: ${esc(I.members)}</div>`:''}
+   <div class="prog" title="${TS.done} of ${TS.all} tasks done"><i style="width:${TS.all?TS.done/TS.all*100:0}%"></i></div><div class="meta">${TS.done} of ${TS.all} tasks done · ${S.filter(x=>x.st).length} of 7 milestones submitted · ${done} accepted${mk.total!=null?` · Marks so far ${mk.total.toFixed(1)} / 100`:''}</div>
    ${t!==me?`<button class="link" id="wLeave" style="margin-top:6px">Leave this team</button>`:''}</div>
-  <div class="two"><div class="pane"><h3>Milestones</h3>${S.map((x,i)=>{const [k,ti,due,exp]=MS[i];return `<div class="ms"><div class="mk ${x.st}">${k}</div><div>
-    <div class="row" style="justify-content:space-between"><b>${ti}</b><span class="stt">${{ok:'Accepted',rw:'Rework needed',sub:'Submitted',''
-:'Due '+due}[x.st]}</span></div><div class="meta">${due} · ${exp}</div>
-    ${x.sub?`<div class="subv">${esc(x.sub.txt)}${okLink(x.sub.link)?`\n<a href="${esc(x.sub.link)}" target="_blank" rel="noopener">${esc(x.sub.link)}</a>`:''}</div><div class="meta">Submitted ${dt(x.sub.at)} by ${esc(nm(x.sub.by))}</div>`:''}
+  <div class="two"><div class="pane"><h3>Execution plan</h3><p class="meta">Tick tasks as the team finishes them; anyone in the team can tick. Submit each milestone when its tasks are done.</p>${S.map((x,i)=>{const [k,ti,due,exp]=MS[i],L=PL[i],dn=L.filter((_,j)=>(TK[k+'.'+j]||{}).d).length;
+   return `<details class="mx" data-k="${k}" ${WOPEN.has(k)?'open':''}><summary><span class="mk ${x.st}">${k}</span><span class="mxt"><b>${ti}</b><span class="meta">${due} · ${dn}/${L.length} tasks</span></span><span class="stt">${{ok:'Accepted',rw:'Rework',sub:'Submitted','':dn===L.length?'Ready to submit':'In progress'}[x.st]}</span></summary><div class="mxb">
+    ${L.map((tx,j)=>{const s=TK[k+'.'+j];return `<label class="task"><input type="checkbox" data-task="${k}.${j}" ${s&&s.d?'checked':''}><span>${esc(tx)}${s&&s.d?`<small> — ${esc(nm(s.by))}, ${dt(s.at)}</small>`:''}</span></label>`}).join('')}
+    ${k==='M2'?cmEditor(cm):''}
+    ${k==='M3'&&C?calcEditor(C,calc):''}
     ${x.m?`<div class="fb ${x.m.st==='ok'?'ok':''}"><b>${x.m.st==='ok'?'Accepted':'Rework'}</b> by ${esc(nm(x.m.by))}, ${dt(x.m.at)}${x.m.c?': '+esc(x.m.c):''}</div>`:''}
-    ${x.st!=='ok'?`<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">${x.sub?'Resubmit':'Submit'} ${k}</summary>
-      <textarea class="f" id="s_${k}" rows="4" maxlength="1500" placeholder="Summary of what you are submitting" style="margin-top:6px"></textarea>
-      <input class="f" id="l_${k}" type="url" placeholder="https:// link to report, drive folder or repository" style="margin-top:6px">
-      <div class="row" style="margin-top:6px"><button class="btn" data-sub="${k}">Submit ${k}</button><span class="msg" id="m_${k}"></span></div></details>`:''}
-  </div></div>`}).join('')}</div>
-  <div><div class="pane"><h3>Logbook</h3>
+    ${subHTML(x)}
+    ${x.st!=='ok'?`<div class="subf"><b>${x.sub?'Resubmit':'Submit'} ${k}</b> <span class="meta">${exp}</span>
+      <textarea class="f" id="s_${k}" rows="3" maxlength="1500" placeholder="What you did and found for this milestone" style="margin-top:6px"></textarea>
+      <input class="f" id="l_${k}" type="url" placeholder="https:// link to report, folder or repository" style="margin-top:6px">
+      <div class="row" style="margin-top:6px"><button class="btn" data-sub="${k}">Submit ${k}</button><span class="msg" id="m_${k}"></span></div></div>`:''}
+   </div></details>`}).join('')}</div>
+  <div><div class="pane"><h3>Team roles</h3>${p.d.map(k=>`<div class="role"><span style="background:var(--${k})"></span><div><b>${DN(k)}:</b> ${esc(p.r[k])}</div></div>`).join('')}</div>
+  <div class="pane"><h3>Logbook</h3>
     <div class="row"><select id="lgW" class="f sm" aria-label="Week">${Array.from({length:14},(_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join('')}</select><input id="lgH" class="f sm" type="number" min="0" max="60" step="0.5" placeholder="Hours" aria-label="Hours"></div>
     <textarea id="lgT" class="f" rows="3" maxlength="400" placeholder="What you did this week" style="margin-top:8px"></textarea>
     <div class="row" style="margin-top:8px"><button class="btn" id="lgS">Add entry</button><span class="msg" id="lgM"></span></div>
     <div style="margin-top:10px">${logs.length?logs.slice(0,40).map(l=>`<div class="lg"><b>Week ${+l.wk||'?'}</b> · ${esc(nm(l.by))} · ${+l.hrs||0} h<br>${esc(l.txt)}<br><small>${dt(l.at)}</small></div>`).join(''):'<p class="mut">No entries yet.</p>'}</div></div>
   <div class="pane"><h3>Marks and feedback</h3>${RV.map(([k,lab])=>{const L=out[k];return `<div class="lg"><b>${lab}</b>: ${L.length?(mk.tot[k]).toFixed(1)+' / 100'+(L.length>1?` (average of ${L.length} mentors)`:''):'not reviewed yet'}${L.filter(x=>x.c).map(x=>`<div class="fb ok">${esc(nm(x.by))}: ${esc(x.c)}</div>`).join('')}</div>`}).join('')}
   ${mk.total!=null?`<p style="margin-top:10px"><b>Weighted marks: ${mk.total.toFixed(1)} / 100</b></p>`:''}</div></div></div>`;
-  const o=$('wOpen');if(o)o.onclick=()=>openP(pi);
+  $('wOpen').onclick=()=>openP(pi);
   const lv=$('wLeave');if(lv)lv.onclick=async()=>{try{await saveWork(c=>{delete c.team})}catch(e){}};
+  b.querySelectorAll('details.mx').forEach(d=>d.ontoggle=()=>{d.open?WOPEN.add(d.dataset.k):WOPEN.delete(d.dataset.k)});
+  b.querySelectorAll('[data-task]').forEach(cb=>cb.onchange=async()=>{const k=cb.dataset.task,v=cb.checked;cb.disabled=true;
+    try{await saveWork(c=>{if(t!==me)c.team=t;c.tasks=c.tasks||{};c.tasks[k]={d:v,at:Date.now()}})}catch(e){cb.checked=!v;cb.disabled=false;alert2(NOSAVE)}});
   b.querySelectorAll('[data-sub]').forEach(bt=>bt.onclick=async()=>{const k=bt.dataset.sub,tx=$('s_'+k).value.trim(),ln=$('l_'+k).value.trim();
     if(!tx){msg($('m_'+k),'Add a summary.');return}if(ln&&!okLink(ln)){msg($('m_'+k),'Links must start with https://');return}
     bt.disabled=true;msg($('m_'+k),'Saving…');
     try{await saveWork(c=>{if(t!==me)c.team=t;c.subs=c.subs||{};c.subs[k]={txt:tx,link:ln,at:Date.now()}});delete DR['s_'+k];delete DR['l_'+k];msg($('m_'+k),'Submitted.')}
-    catch(e){msg($('m_'+k),'Not saved: sign in again or check your connection.');bt.disabled=false}});
+    catch(e){msg($('m_'+k),NOSAVE);bt.disabled=false}});
   $('lgS').onclick=async()=>{const tx=$('lgT').value.trim();if(!tx){msg($('lgM'),'Write what you did.');return}
     try{await saveWork(c=>{if(t!==me)c.team=t;c.logs=(c.logs||[]).concat([{wk:+$('lgW').value,hrs:+$('lgH').value||0,txt:tx,at:Date.now()}]).slice(-60)});delete DR.lgT;delete DR.lgH;msg($('lgM'),'Added.')}
-    catch(e){msg($('lgM'),'Not saved: sign in again or check your connection.')}};
+    catch(e){msg($('lgM'),NOSAVE)}};
+  bindCalc(t,C);bindCm(t);
 }
+function alert2(t){const m=document.querySelector('#wBody .meta');if(m)m.textContent=t}
+
+/* conflict matrix (M2) */
+function cmEditor(cm){const R=(cm&&cm.reqs)||[],cells=(cm&&cm.cells)||{},n=8;
+  return `<div class="tool"><b>Requirements conflict matrix</b><p class="meta">Write up to 8 requirements with target values, then mark each pair: + they support each other, − they conflict. Conflicts become your trade-off decisions.</p>
+  ${Array.from({length:n},(_,i)=>`<input class="f" id="rq_${i}" maxlength="120" placeholder="R${i+1}: e.g. cost under ₹6 lakh" style="margin-top:4px" value="${esc(R[i]||'')}">`).join('')}
+  <div class="scroll" style="margin-top:8px"><table class="cmx"><thead><tr><th></th>${Array.from({length:n},(_,j)=>`<th>R${j+1}</th>`).join('')}</tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr><th>R${i+1}</th>${Array.from({length:n},(_,j)=>j<=i?'<td class="x"></td>':`<td><select id="cx_${i}_${j}" aria-label="R${i+1} and R${j+1}"><option value=""></option><option value="+" ${cells[i+'-'+j]==='+'?'selected':''}>+</option><option value="-" ${cells[i+'-'+j]==='-'?'selected':''}>−</option></select></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn2" id="cmS">Save matrix</button><span class="msg" id="cmM">${cm?`Last saved ${dt(cm.at)} by ${esc(nm(cm.by))}`:''}</span></div></div>`}
+function bindCm(t){const s=$('cmS');if(!s)return;s.onclick=async()=>{const reqs=Array.from({length:8},(_,i)=>$('rq_'+i).value.trim()),cells={};
+  for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const v=$('cx_'+i+'_'+j).value;if(v)cells[i+'-'+j]=v}
+  if(!reqs.filter(Boolean).length){msg($('cmM'),'Write at least one requirement.');return}
+  try{await saveWork(c=>{if(t!==me)c.team=t;c.cm={reqs,cells,at:Date.now()}});for(let i=0;i<8;i++)delete DR['rq_'+i];msg($('cmM'),'Saved.')}catch(e){msg($('cmM'),NOSAVE)}}}
+
+/* starter model (M3) */
+function calcEditor(C,saved){const v=(saved&&saved.in)||{};
+  return `<div class="tool"><b>Starter model: ${esc(C.t)}</b><p class="meta">${esc(C.n)} Values shown are typical starting points; replace them with your own data.</p>
+  <div class="cgrid">${C.i.map(([k,l,d,u])=>`<label class="cin"><span>${esc(l)}${u?` <span class="meta">${esc(u)}</span>`:''}</span><input class="f" type="number" step="any" id="ci_${k}" value="${v[k]!=null?v[k]:d}"></label>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><button class="btn2" id="cRun">Run model</button><button class="btn2" id="cSave">Save result to M3</button><span class="msg" id="cMsg">${saved?'Last saved '+dt(saved.at):''}</span></div>
+  <div id="cOut">${saved?calcTable(saved):''}</div></div>`}
+function bindCalc(t,C){const r=$('cRun');if(!r||!C)return;
+  const read=()=>{const v={};for(const [k,,d] of C.i){const x=parseFloat($('ci_'+k).value);v[k]=Number.isFinite(x)?x:d}return v};
+  const run=()=>{const v=read();let o;try{o=C.f(v)}catch(e){o=[['Check the inputs','–','']]}CRES.cur={in:v,out:o.map(x=>[x[0],typeof x[1]==='number'?+x[1].toPrecision(5):x[1],x[2]])};$('cOut').innerHTML=calcTable(Object.assign({at:Date.now(),by:me},CRES.cur)).replace(/<div class="meta">Saved.*<\/div>$/,'<div class="meta">Not saved yet</div>');return CRES.cur};
+  r.onclick=run;
+  $('cSave').onclick=async()=>{const c=run();try{await saveWork(x=>{if(t!==me)x.team=t;x.calc={in:c.in,out:c.out,at:Date.now()}});C.i.forEach(([k])=>delete DR['ci_'+k]);msg($('cMsg'),'Saved to M3.')}catch(e){msg($('cMsg'),NOSAVE)}}}
 
 /* ---- mentor desk ---- */
 function renderMentor(){
   const b=$('mBody');
   if(!db){b.innerHTML='<p class="mut">Sign in as a faculty mentor (top right) to use the mentor desk.</p>';return}
-  const T=Object.keys(A).filter(t=>mentorsOf(t).includes(me));
+  const T=teamIds().filter(t=>mentorsOf(t).includes(me));
   if(!T.length){b.innerHTML=`<div class="pane"><p>You are not assigned as a mentor to any team yet.${isOwner?' As coordinator, add yourself as a mentor to a team on the Coordinator page to review it.':''}</p></div>`;return}
   names(T.flatMap(t=>members(t)));
-  b.innerHTML=T.map(t=>{const a=A[t],pi=pIdx(a.project),S=msState(t),mine=(((RVW[me]||{}).t||{})[t])||{},mk=marks(t);
-    return `<details class="tm" data-t="${esc(t)}"><summary>${esc(a.team)} — ${pi>=0?(pi+1)+'. '+esc(P[pi].t):''} <span class="meta">· ${S.filter(x=>x.st==='sub').length} waiting · ${S.filter(x=>x.st==='ok').length}/7 accepted${mk.total!=null?' · '+mk.total.toFixed(1)+'/100':''}</span></summary><div>
+  b.innerHTML=T.map(t=>{const I=info(t),pi=pIdx(I.project),S=msState(t),mk=marks(t),TS=taskStats(t),calc=teamLatest(t,'calc'),cm=teamLatest(t,'cm');
+    return `<details class="tm" data-t="${esc(t)}"><summary>${esc(I.team)} — ${pi>=0?(pi+1)+'. '+esc(P[pi].t):''} <span class="meta">· ${TS.done}/${TS.all} tasks · ${S.filter(x=>x.st==='sub').length} waiting · ${S.filter(x=>x.st==='ok').length}/7 accepted${mk.total!=null?' · '+mk.total.toFixed(1)+'/100':''}</span></summary><div>
     <p class="meta">Members: ${members(t).map(nm).map(esc).join(', ')}</p>
+    <div class="prog"><i style="width:${TS.all?TS.done/TS.all*100:0}%"></i></div>
+    ${cm?`<h3>Conflict matrix (M2)</h3>${cmSummary(cm)}`:''}
+    ${calc?`<h3>Starter model result (M3)</h3>${calcTable(calc)}`:''}
     <h3>Milestones</h3>${S.map((x,i)=>`<div class="ms"><div class="mk ${x.st}">${MS[i][0]}</div><div><b>${MS[i][1]}</b> <span class="meta">${MS[i][2]}</span>
-      ${x.sub?`<div class="subv">${esc(x.sub.txt)}${okLink(x.sub.link)?`\n<a href="${esc(x.sub.link)}" target="_blank" rel="noopener">${esc(x.sub.link)}</a>`:''}</div><div class="meta">Submitted ${dt(x.sub.at)} by ${esc(nm(x.sub.by))}</div>
+      ${x.sub?`${subHTML(x)}
       ${x.m?`<div class="fb ${x.m.st==='ok'?'ok':''}">${x.m.st==='ok'?'Accepted':'Rework'} by ${esc(nm(x.m.by))}${x.m.c?': '+esc(x.m.c):''}</div>`:''}
       <div class="row" style="margin-top:6px"><input class="f sm" id="mc_${esc(t)}_${MS[i][0]}" maxlength="300" placeholder="Comment to the team"><button class="btn2" data-ms="${MS[i][0]}" data-st="ok">Accept</button><button class="btn2" data-ms="${MS[i][0]}" data-st="rw">Return for rework</button></div>`:'<div class="meta">Not submitted yet.</div>'}</div></div>`).join('')}
     <h3 style="margin-top:16px">Rubric scores</h3>
@@ -691,11 +858,11 @@ function renderMentor(){
     const load=()=>{const r=mine[sel.value]||{};RB.forEach((_,i)=>{$('c_'+t+'_'+i).value=r.s&&r.s[i]!=null?r.s[i]:''});d.querySelector('[data-cm]').value=r.c||''};
     if(RSEL[t])sel.value=RSEL[t];load();sel.onchange=()=>{RSEL[t]=sel.value;load()};
     d.querySelectorAll('[data-ms]').forEach(bt=>bt.onclick=async()=>{const k=bt.dataset.ms,c=$('mc_'+t+'_'+k).value.trim();bt.disabled=true;
-      try{await saveRev(x=>{x.t[t]=x.t[t]||{};x.t[t].ms=x.t[t].ms||{};x.t[t].ms[k]={st:bt.dataset.st,c,at:Date.now()}});delete DR['mc_'+t+'_'+k]}catch(e){bt.disabled=false;alertIn(d,'Not saved: sign in again or check your connection.')}});
+      try{await saveRev(x=>{x.t[t]=x.t[t]||{};x.t[t].ms=x.t[t].ms||{};x.t[t].ms[k]={st:bt.dataset.st,c,at:Date.now()}});delete DR['mc_'+t+'_'+k]}catch(e){bt.disabled=false;alertIn(d,NOSAVE)}});
     d.querySelector('[data-save]').onclick=async()=>{const s=RB.map((r,i)=>{const v=$('c_'+t+'_'+i).value;return v===''?null:Math.max(0,Math.min(r[2],+v))});
       if(s.some(v=>v==null)){alertIn(d,'Enter a score for every criterion.');return}
       const c=d.querySelector('[data-cm]').value.trim(),k=sel.value;
-      try{await saveRev(x=>{x.t[t]=x.t[t]||{};x.t[t][k]={s,c,at:Date.now()}});alertIn(d,'Saved '+RV.find(r=>r[0]===k)[1]+': '+s.reduce((a,b)=>a+b,0)+' / 100')}catch(e){alertIn(d,'Not saved: sign in again or check your connection.')}}});
+      try{await saveRev(x=>{x.t[t]=x.t[t]||{};x.t[t][k]={s,c,at:Date.now()}});alertIn(d,'Saved '+RV.find(r=>r[0]===k)[1]+': '+s.reduce((a,b)=>a+b,0)+' / 100')}catch(e){alertIn(d,NOSAVE)}}});
 }
 const OPEN=new Set(),RSEL={};
 const MMSG={};
@@ -704,13 +871,13 @@ function alertIn(d,t){const k=d.dataset.t;MMSG[k]=t;const m=document.querySelect
 /* ---- coordinator ---- */
 function renderCoord(){
   if(!isOwner)return;
-  const cap=+$('cap').value||3;
   names(regs.map(r=>r.uid).concat(Object.values(A).flatMap(a=>a.mentors||[])));
-  $('cAlloc').innerHTML=regs.length?`<div class="scroll"><table class="rub stack"><thead><tr><th>Team</th><th>Choices</th><th>Allocated project</th><th>Mentors</th><th></th></tr></thead><tbody>${regs.map(r=>{const a=A[r.uid],st=STG[r.uid]||(STG[r.uid]=(a&&a.mentors||[]).slice());
-    return `<tr><td><b>${esc(r.team)}</b><br><span class="meta">${esc(nm(r.uid))}</span></td><td class="meta">1st: ${esc(pname(r.p1))}<br>2nd: ${esc(pname(r.p2))||'–'}${a?'':'<br><b>Not allocated yet</b>'}</td>
-    <td><select class="f" id="ap_${esc(r.uid)}"><option value="">Remove allocation</option>${P.map((p,i)=>`<option value="${p.id}" ${(a?a.project:r.p1)===p.id?'selected':''}>${i+1}. ${esc(p.t)}</option>`).join('')}</select></td>
+  const cnt={};teamIds().forEach(t=>{const p=info(t).project;cnt[p]=(cnt[p]||0)+1});
+  $('cAlloc').innerHTML=regs.length?`<div class="scroll"><table class="rub stack"><thead><tr><th>Team</th><th>Choices</th><th>Project</th><th>Mentors</th><th></th></tr></thead><tbody>${regs.map(r=>{const a=A[r.uid],I=info(r.uid),st=STGT.has(r.uid)?STG[r.uid]:(STG[r.uid]=(a&&a.mentors||[]).slice());
+    return `<tr><td><b>${esc(r.team)}</b><br><span class="meta">${esc(nm(r.uid))}</span></td><td class="meta">1st: ${esc(pname(r.p1))}<br>2nd: ${esc(pname(r.p2))||'–'}<br><b>${a?'Confirmed':'Working on 1st choice'}</b> · ${cnt[I.project]||0} team(s) on it</td>
+    <td><select class="f" id="ap_${esc(r.uid)}"><option value="">Clear confirmation</option>${P.map((p,i)=>`<option value="${p.id}" ${I.project===p.id?'selected':''}>${i+1}. ${esc(p.t)}</option>`).join('')}</select></td>
     <td><div>${st.map(m=>`<span class="pill">${esc(nm(m))}<button data-rm="${esc(r.uid)}" data-m="${esc(m)}" aria-label="Remove mentor">×</button></span>`).join('')}</div><input class="f" id="ms_${esc(r.uid)}" placeholder="Search faculty by name" autocomplete="off" style="margin-top:4px"><div class="hits" id="mh_${esc(r.uid)}"></div></td>
-    <td><button class="btn" data-sv="${esc(r.uid)}">Save</button><div class="msg" id="sm_${esc(r.uid)}">${esc(SM[r.uid]||'')}</div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No teams have registered yet.</p>';
+    <td><button class="btn" data-sv="${esc(r.uid)}">Confirm</button><div class="msg" id="sm_${esc(r.uid)}">${esc(SM[r.uid]||'')}</div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No teams have registered yet.</p>';
   const ca=$('cAlloc');
   ca.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const u=b.dataset.rm;STGT.add(u);STG[u]=STG[u].filter(x=>x!==b.dataset.m);renderCoord()});
   ca.querySelectorAll('input[id^="ms_"]').forEach(inp=>{const u=inp.id.slice(3);let tm;
@@ -718,22 +885,21 @@ function renderCoord(){
       (hs||[]).slice(0,6).forEach(h=>{const bt=document.createElement('button');bt.type='button';bt.textContent=h.name||'Unnamed';bt.onclick=()=>{NM[h.id]=h.name||'Someone';STGT.add(u);STG[u]=[...new Set((STG[u]||[]).concat([h.id]))];delete DR[inp.id];renderCoord()};box.appendChild(bt)})};
     inp.onfocus=go;inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(go,250)}});
   ca.querySelectorAll('[data-sv]').forEach(b=>b.onclick=async()=>{const u=b.dataset.sv,r=regs.find(x=>x.uid===u),pv=$('ap_'+u).value;b.disabled=true;
-    try{if(!pv){await db.doc('alloc/'+u).delete();SM[u]='Unallocated';msg($('sm_'+u),SM[u])}else{await db.doc('alloc/'+u).set({team:r.team,project:pv,mode:r.mode||'P',mentors:STG[u]||[],at:Date.now()});STGT.delete(u);SM[u]='Saved';msg($('sm_'+u),SM[u])}}
+    try{if(!pv){await db.doc('alloc/'+u).delete();SM[u]='Confirmation cleared';msg($('sm_'+u),SM[u])}else{await db.doc('alloc/'+u).set({team:r.team,project:pv,mode:r.mode||'P',mentors:STG[u]||[],at:Date.now()});STGT.delete(u);SM[u]='Confirmed';msg($('sm_'+u),SM[u])}}
     catch(e){SM[u]='Not saved';msg($('sm_'+u),SM[u])}b.disabled=false});
   /* progress */
-  const T=Object.keys(A);
-  const rows=T.map(t=>{const S=msState(t),mk=marks(t),last=Math.max(0,...members(t).map(u=>(WK[u]||{}).at||0));return {t,a:A[t],S,mk,last}});
+  const T=teamIds();
+  const rows=T.map(t=>{const S=msState(t),mk=marks(t),last=Math.max(0,...members(t).map(u=>(WK[u]||{}).at||0));return {t,a:info(t),S,mk,last,ts:taskStats(t)}});
   const rev=rows.filter(x=>x.mk.total!=null);
-  $('cK').innerHTML=`<div><b>${regs.length}</b><span>teams registered</span></div><div><b>${T.length}</b><span>allocated</span></div><div><b>${rows.reduce((a,x)=>a+x.S.filter(s=>s.st==='sub').length,0)}</b><span>milestones awaiting review</span></div><div><b>${rev.length?(rev.reduce((a,x)=>a+x.mk.total,0)/rev.length).toFixed(1):'–'}</b><span>average marks /100</span></div>`;
+  $('cK').innerHTML=`<div><b>${T.length}</b><span>teams working</span></div><div><b>${Object.keys(A).length}</b><span>confirmed with mentors</span></div><div><b>${rows.reduce((a,x)=>a+x.S.filter(s=>s.st==='sub').length,0)}</b><span>milestones awaiting review</span></div><div><b>${rows.length?Math.round(rows.reduce((a,x)=>a+(x.ts.all?x.ts.done/x.ts.all:0),0)/rows.length*100)+'%':'–'}</b><span>average tasks done</span></div><div><b>${rev.length?(rev.reduce((a,x)=>a+x.mk.total,0)/rev.length).toFixed(1):'–'}</b><span>average marks /100</span></div>`;
   const tb=$('cTab').tBodies[0];tb.innerHTML='';
   rows.forEach(x=>{const tr=tb.insertRow(),pi=pIdx(x.a.project);
-    [x.a.team,pi>=0?(pi+1)+'. '+P[pi].t:'',(x.a.mentors||[]).map(nm).join(', ')||'–',`${x.S.filter(s=>s.st).length} sub · ${x.S.filter(s=>s.st==='ok').length} ok`,dt(x.last),...RV.map(([k])=>x.mk.tot[k]!=null?x.mk.tot[k].toFixed(1):'–'),x.mk.total!=null?x.mk.total.toFixed(1):'–'].forEach(v=>{tr.insertCell().textContent=v})});
-  if(!rows.length)tb.innerHTML='<tr><td colspan="9" class="mut">No teams allocated yet.</td></tr>';
+    [x.a.team,pi>=0?(pi+1)+'. '+P[pi].t:'',(x.a.mentors||[]).map(nm).join(', ')||'–',`${x.ts.done}/${x.ts.all}`,`${x.S.filter(s=>s.st).length} sub · ${x.S.filter(s=>s.st==='ok').length} ok`,dt(x.last),...RV.map(([k])=>x.mk.tot[k]!=null?x.mk.tot[k].toFixed(1):'–'),x.mk.total!=null?x.mk.total.toFixed(1):'–'].forEach(v=>{tr.insertCell().textContent=v})});
+  if(!rows.length)tb.innerHTML='<tr><td colspan="10" class="mut">No teams yet.</td></tr>';
   $('cCsv').onclick=async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-    const head=['Team','Project','Mentors','Milestones accepted',...RV.map(r=>r[1]),'Weighted /100',...RB.map(r=>r[0]+' %'),...PO.map((_,i)=>'PO'+(i+1)+' %')];
-    const body=rows.map(x=>{const pi=pIdx(x.a.project),c=x.mk.crit;return [x.a.team,pi>=0?P[pi].t:'',(x.a.mentors||[]).map(nm).join('; '),x.S.filter(s=>s.st==='ok').length,...RV.map(([k])=>x.mk.tot[k]!=null?x.mk.tot[k].toFixed(1):''),x.mk.total!=null?x.mk.total.toFixed(1):'',...RB.map((_,i)=>c?(c[i]*100).toFixed(1):''),...PO.map((_,p)=>{const v=poOf(c,p+1);return v==null?'':(v*100).toFixed(1)})]});
+    const head=['Team','Project','Mentors','Tasks done','Milestones accepted',...RV.map(r=>r[1]),'Weighted /100',...RB.map(r=>r[0]+' %'),...PO.map((_,i)=>'PO'+(i+1)+' %')];
+    const body=rows.map(x=>{const pi=pIdx(x.a.project),c=x.mk.crit;return [x.a.team,pi>=0?P[pi].t:'',(x.a.mentors||[]).map(nm).join('; '),x.ts.done+'/'+x.ts.all,x.S.filter(s=>s.st==='ok').length,...RV.map(([k])=>x.mk.tot[k]!=null?x.mk.tot[k].toFixed(1):''),x.mk.total!=null?x.mk.total.toFixed(1):'',...RB.map((_,i)=>c?(c[i]*100).toFixed(1):''),...PO.map((_,p)=>{const v=poOf(c,p+1);return v==null?'':(v*100).toFixed(1)})]});
     try{await navigator.clipboard.writeText([head].concat(body).map(r=>r.map(q).join(',')).join('\n'));msg($('cCsvM'),'Copied '+rows.length+' teams')}catch(e){msg($('cCsvM'),'Copy blocked by the browser')}};
-  /* PO attainment */
   $('cPO').innerHTML=rev.length?PO.map(([ti],p)=>{const v=rev.map(x=>poOf(x.mk.crit,p+1)).filter(x=>x!=null);if(!v.length)return '';const av=v.reduce((a,b)=>a+b,0)/v.length,ok=v.filter(x=>x>=.6).length/v.length;
     return `<div class="att"><span><b>PO${p+1}</b> ${esc(ti)}</span><div class="bb"><i style="width:${av*100}%"></i><s></s></div><span>${(av*100).toFixed(0)}% · ${(ok*100).toFixed(0)}% ≥60</span></div>`}).join('')+`<p class="meta">Based on ${rev.length} reviewed team${rev.length>1?'s':''}.</p>`:'<p class="mut">Attainment appears once mentors have scored at least one review.</p>';
 }
@@ -741,7 +907,7 @@ function poOf(c,p){if(!c)return null;const ix=CPO.map((ps,i)=>ps.includes(p)?i:-
 $('auto').onclick=async()=>{const cap=+$('cap').value||3,cnt={};Object.values(A).forEach(a=>cnt[a.project]=(cnt[a.project]||0)+1);let n=0,skip=0;
   for(const r of regs){if(A[r.uid])continue;const pick=[r.p1,r.p2].find(p=>p&&(cnt[p]||0)<cap);if(!pick){skip++;continue}cnt[pick]=(cnt[pick]||0)+1;
     try{await db.doc('alloc/'+r.uid).set({team:r.team,project:pick,mode:r.mode||'P',mentors:STG[r.uid]||[],at:Date.now()});n++}catch(e){skip++}}
-  msg($('autoMsg'),`Allocated ${n} team${n===1?'':'s'}${skip?`; ${skip} need a manual choice`:''}.`)};
+  msg($('autoMsg'),`Confirmed ${n} team${n===1?'':'s'}${skip?`; ${skip} need a manual choice`:''}.`)};
 
 /* ---- views ---- */
 function renderWS(){guarded('vWork',renderWork);guarded('vMentor',renderMentor);guarded('vCoord',renderCoord);tabs()}
