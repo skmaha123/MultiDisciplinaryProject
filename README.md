@@ -1,20 +1,55 @@
 # Interdisciplinary CEP Projects & Internships — RUAS FET
 
-A single-page portal of interdisciplinary Complex Engineering Problem (CEP) projects and 8-week internships for 3rd-year B.Tech students (Mechanical, Aerospace, Civil, CSE, ECE, EEE, Science).
+Portal for 3rd-year B.Tech interdisciplinary Complex Engineering Problem (CEP) projects and 8-week internships across Mechanical, Aerospace, Civil, CSE, ECE, EEE and Science.
 
-## What's inside
-- Metro-style map: disciplines as lines, 16 projects as interchange stations
-- Project briefs with WP1–WP7 justification, discipline roles, deliverables, tools, codes, internship route
-- Catalogue search and filters, team finder, CEP idea checker, 14-week plan and 100-mark rubric
-- Team registration (stored in the visitor's browser) with CSV download for the coordinator
+| Tab | Who | What |
+|---|---|---|
+| Projects | Everyone | Metro map and catalogue of 16 projects, full briefs with WP1–WP7 justification, team finder, CEP idea checker, 14-week plan, PO1–PO11 (NBA Tier-I, GAPC v4.0) and rubric |
+| Register | Team lead | Team name, members, first and second choice, mode |
+| My team | Students | Milestones M1–M7 (summary + link), weekly logbook, mentor feedback and marks |
+| Mentor desk | Faculty mentors | Accept or return milestones, score the rubric at Review 1, Review 2 and Final (weighted 20 : 30 : 50) |
+| Coordinator | Coordinator | Allocate teams (manual or auto with a cap per project), assign mentors, progress table, PO attainment, CSV export |
 
-Direct link to a project: `https://<user>.github.io/<repo>/#p-agri-uav` (ids: cold-chain, bridge-twin, agri-uav, microgrid, flutter-rig, flood-warning, emg-hand, h2-powertrain, cubesat, air-traffic, printed-house, ev-battery, factory-twin, biogas, med-drone, water-leak).
+## Files
+- `index.html` — the portal
+- `shim.js` — sign-in and data adapter (talks to the Apps Script backend, or to the browser in demo mode)
+- `config.js` — the only file you edit: the backend URL
+- `apps-script/Code.gs` — backend for Google Sheets (not served by GitHub; paste it into Apps Script)
 
-## Publish on GitHub Pages
-1. Create a public repository, e.g. `cep-portal`.
-2. Upload `index.html` and this README to the root (Add file → Upload files → Commit).
-3. Settings → Pages → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save.
-4. After about a minute the site is live at `https://<your-username>.github.io/cep-portal/`.
+## 1. Set up the shared backend (Google Sheets, about 10 minutes)
+1. Create a new Google Sheet, e.g. **CEP Portal Data**, in the institutional Google account that should own the data.
+2. In the sheet: **Extensions → Apps Script**. Delete the sample code, paste all of `apps-script/Code.gs`, and save.
+3. At the top of the script, change `COORD_CODE` and `MENTOR_CODE` to your own access codes. Share the mentor code only with faculty, and keep the coordinator code to yourself.
+4. **Deploy → New deployment → Select type: Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+   - Click **Deploy**, approve the permissions, and copy the **Web app URL** (ends in `/exec`).
+5. Open `config.js` and paste the URL into `API: "…"`.
 
-## Note on registrations
-GitHub Pages is a static host, so registrations are saved only in the browser where they are entered. Use it on the coordinator's computer, or ask each team to download and email its CSV. To collect registrations centrally, link a Google Form in place of the registration section.
+The sheet gets two tabs automatically: `data` (registrations, allocations, submissions, reviews) and `people` (names, roles and hashed PINs).
+If you edit `Code.gs` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+
+## 2. Publish on GitHub Pages
+1. Create a public repository, e.g. `cep-portal`, and upload `index.html`, `shim.js`, `config.js` and this README (the `apps-script` folder is optional).
+2. **Settings → Pages → Deploy from a branch → main / (root) → Save.**
+3. The portal is live at `https://<username>.github.io/cep-portal/` after about a minute.
+
+Direct project links work, e.g. `…/cep-portal/#p-agri-uav`. Other views: `#register`, `#workspace`, `#mentor-desk`, `#coordinator`.
+
+## 3. Roll-out order
+1. You sign in as **Coordinator** with the coordinator code.
+2. Faculty sign in once as **Faculty mentor** with the mentor code, so you can find them by name.
+3. Team leads sign in as **Student** and register their teams.
+4. You allocate projects and mentors (Coordinator tab).
+5. Other team members sign in and join their allocated team on **My team**.
+
+Everyone signs in with name, email and a 4–8 digit PIN chosen the first time. To reset a forgotten PIN, open Apps Script, run `resetPin("student@email")` from the editor, and the person chooses a new PIN at next sign-in.
+
+## Demo mode
+With `API` left empty, the portal runs in demo mode: everything is saved in the visitor's browser only (banner at the top). Demo access codes are `dean` and `mentor` (set in `config.js`). Use it to try the full flow before setting up the backend.
+
+## Notes
+- Sign-in uses email + PIN; it is not single sign-on. Anyone who knows a person's email and PIN can act as them, so ask students not to share PINs.
+- The data URL can be read by anyone who has it, including marks. Each team's screen shows only its own marks, but do not put confidential remarks in comments.
+- Students submit links (Drive, OneDrive, GitHub), not files.
+- Google Apps Script quotas comfortably cover a cohort of a few hundred students; pages refresh every 15 seconds.

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interdisciplinary CEP projects</title>
-<meta name="claude:search" content="A portal of interdisciplinary complex engineering problem projects and internships for third-year B.Tech students across mechanical, aerospace, civil, computer science, electronics, electrical and science. Students browse a metro-style map of projects, filter by discipline and theme, read full briefs with WP1–WP7 justification, roles, milestones and rubrics, check their own idea against the complex-problem attributes, and register team interest.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="claude:search" content="A portal of interdisciplinary complex engineering problem projects and internships for third-year B.Tech students across mechanical, aerospace, civil, computer science, electronics, electrical and science. Students browse a metro-style map of projects, filter by discipline and theme, read full briefs with WP1–WP7 justification, roles, milestones and rubrics, check their own idea against the complex-problem attributes, register their team, then work in a team workspace with milestone submissions and a logbook, while mentors review and score the rubric and the coordinator allocates projects and tracks PO attainment.">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#555c66,#a5adb8);--line:light-dark(#e3e5e8,#262b33);--card:light-dark(#fff,#151a21);--soft:light-dark(#f4f5f7,#181d25);
@@ -24,6 +24,16 @@ pre,.scroll{overflow-x:auto}p{margin:0 0 .8em}.mut{color:var(--mut)}
 </style>
 </head>
 <body>
+<style>
+.tabs{background:var(--bg);border-bottom:2px solid var(--ink);z-index:10}
+@media(min-width:900px){.tabs{position:sticky;top:0}}
+.tabs .w{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;padding:12px 14px;min-height:44px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent}
+.tabs a[aria-current=page]{border-bottom-color:var(--AE)}
+.tabs a[hidden]{display:none}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="w"><a href="#projects">Projects</a><a href="#register">Register</a><a href="#workspace">My team</a><a id="tMentor" href="#mentor-desk" hidden>Mentor desk</a><a id="tCoord" href="#coordinator" hidden>Coordinator</a></div></nav>
+<div id="vProjects">
 
 <style>
 header{padding:28px 0 8px}
@@ -185,7 +195,7 @@ form input,form select,form textarea{width:100%;border:2px solid var(--line);bac
     </form>
     <div>
       <h3>Interest by project</h3>
-      <p class="mut" style="font-size:14px">First and second choices across registered teams.</p>
+      <p class="mut" style="font-size:14px">First and second choices across all registered teams. Registrations are visible to everyone using this portal, under your name.</p>
       <div id="counts"></div>
       <div id="ownerbox" hidden>
         <h3 style="margin-top:22px">All registrations</h3>
@@ -194,6 +204,62 @@ form input,form select,form textarea{width:100%;border:2px solid var(--line);bac
       </div>
     </div>
   </div>
+</div></section>
+
+</div>
+<style>
+.vw{padding:30px 0 50px}.vw h2{margin-bottom:6px}
+.pane{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:18px;margin-top:16px}
+.ms{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ms:last-child{border-bottom:0}
+.mk{font-weight:800;font-size:15px;border:3px solid var(--ink);border-radius:10px;text-align:center;padding:4px 0;align-self:start}
+.mk.ok{background:var(--CS);border-color:var(--CS);color:#fff}.mk.sub{background:var(--AE);border-color:var(--AE);color:#fff}.mk.rw{background:var(--ME);border-color:var(--ME);color:#fff}
+.stt{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft)}
+.subv{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb{border-left:4px solid var(--ME);padding:6px 10px;margin:6px 0;font-size:15px}.fb.ok{border-color:var(--CS)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.f{width:100%;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;font-size:16px;min-height:44px}
+.f.sm{width:auto;flex:1 1 140px}
+.prog{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--CS)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.lg{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.lg small{color:var(--mut)}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.crit input{width:90px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;margin:2px}
+.pill button{border:0;background:var(--ink);color:var(--bg);border-radius:50%;width:26px;height:26px;line-height:1}
+.hits button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--card);padding:10px;min-height:44px}
+.att{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.att .bb{height:18px;background:var(--soft);border-radius:5px;position:relative;overflow:hidden}.att .bb i{position:absolute;inset:0 auto 0 0;background:var(--AE)}
+.att .bb s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ME);left:60%}
+details.tm{border:2px solid var(--line);border-radius:14px;background:var(--card);margin-top:12px}
+details.tm summary{padding:14px 16px;cursor:pointer;font-weight:700;list-style-position:inside}
+details.tm>div{padding:0 16px 16px}
+.kpis{display:flex;flex-wrap:wrap;gap:24px;margin:10px 0}.kpis b{display:block;font-size:32px;line-height:1}.kpis span{font-size:13px;color:var(--mut)}
+</style>
+<section class="vw" id="vWork" hidden><div class="w">
+  <h2>My team workspace</h2>
+  <p class="lede">Submit each milestone, keep the team logbook, and see mentor feedback and marks for your team.</p>
+  <div id="wBody"><p class="mut">Connecting…</p></div>
+</div></section>
+
+<section class="vw" id="vMentor" hidden><div class="w">
+  <h2>Mentor desk</h2>
+  <p class="lede">Teams you mentor. Accept or return each milestone, and score the rubric at Review 1 (week 7), Review 2 (week 12) and the final review (week 14). Final marks weight the reviews 20 : 30 : 50.</p>
+  <div id="mBody"><p class="mut">Connecting…</p></div>
+</div></section>
+
+<section class="vw" id="vCoord" hidden><div class="w">
+  <h2>Coordinator</h2>
+  <p class="lede">Allocate registered teams to projects and mentors, then follow progress and programme-outcome attainment across the cohort.</p>
+  <div class="pane"><h3>Allocation</h3>
+    <div class="row" style="margin-bottom:10px"><label for="cap">Teams per project</label><input id="cap" class="f sm" type="number" min="1" max="10" value="3" style="max-width:100px"><button class="btn2" id="auto">Auto-allocate unallocated teams</button><span class="msg" id="autoMsg" aria-live="polite"></span></div>
+    <p class="mut" style="font-size:14px">Auto-allocation gives each team its first choice while that project has room, then its second choice. Mentors are added per team below; they must have signed in once as a faculty mentor.</p>
+    <div id="cAlloc"></div>
+  </div>
+  <div class="pane"><h3>Progress</h3><div class="kpis" id="cK"></div><div class="scroll"><table class="rub stack" id="cTab"><thead><tr><th>Team</th><th>Project</th><th>Mentors</th><th>Milestones</th><th>Last activity</th><th>R1</th><th>R2</th><th>Final</th><th>Marks /100</th></tr></thead><tbody></tbody></table></div>
+    <button class="btn2" id="cCsv" style="margin-top:12px">Copy marks as CSV</button> <span class="msg" id="cCsvM"></span></div>
+  <div class="pane"><h3>PO attainment (NBA GAPC v4.0)</h3><p class="mut" style="font-size:14px">Each PO's attainment is the average percentage scored on the rubric criteria mapped to it, using the weighted review marks of every team reviewed so far. The red line marks the 60% target; the right column shows the share of teams at or above it.</p><div id="cPO"></div></div>
 </div></section>
 
 <style>
@@ -222,6 +288,8 @@ ul.t{padding-left:18px;margin:0}ul.t li{margin-bottom:5px;font-size:15px}
 
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="pdT"><div class="pd" id="pd"></div></div>
 
+<script src="config.js"></script>
+<script src="shim.js"></script>
 <script>
 {
 const D={ME:'Mechanical',AE:'Aerospace',CE:'Civil',CS:'Computer Science',EC:'Electronics & Comm.',EE:'Electrical',SC:'Science (Phy/Chem/Maths)'};
@@ -415,7 +483,7 @@ function openP(i){
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(brief(p,i));$('cpm').textContent='Copied'}catch(e){$('cpm').textContent='Copy blocked by the browser'}};
   $('go').onclick=()=>{closeP();$('rP1').value=p.id;location.hash='register';$('register').scrollIntoView()};
   $('xb').focus();
-  if(location.hash!=='#p-'+p.id)history.replaceState(null,'','#p-'+p.id)}
+  if(!$('vProjects').hidden&&location.hash!=='#p-'+p.id)history.replaceState(null,'','#p-'+p.id)}
 function closeP(){$('ov').classList.remove('on');document.body.style.overflow='';cur=-1;if(location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus()}
 $('ov').onclick=e=>{if(e.target.id==='ov')closeP()};
 document.addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')closeP();if(e.key==='ArrowRight')openP((cur+1)%P.length);if(e.key==='ArrowLeft')openP((cur-1+P.length)%P.length)});
@@ -473,57 +541,232 @@ async function list(){
   if(!isOwner)return;
   let ps={};try{ps=await user.profiles(regs.map(r=>r.uid))}catch(e){}
   const tb=$('regs').tBodies[0];tb.innerHTML='';
-  regs.forEach(r=>{const tr=tb.insertRow();[r.team,LOCAL?new Date(r.at).toLocaleDateString():(ps[r.uid]&&ps[r.uid].name)||'Someone',pname(r.p1),pname(r.p2),{P:'Project',I:'Internship',B:'Both'}[r.mode]||'',r.members].forEach(v=>{tr.insertCell().textContent=v||''})});
+  regs.forEach(r=>{const tr=tb.insertRow();[r.team,(ps[r.uid]&&ps[r.uid].name)||'Someone',pname(r.p1),pname(r.p2),{P:'Project',I:'Internship',B:'Both'}[r.mode]||'',r.members].forEach(v=>{tr.insertCell().textContent=v||''})});
   $('csv').onclick=async()=>{const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';const rows=[['Team','Registered by','First choice','Second choice','Mode','Members','Note']].concat(regs.map(r=>[r.team,(ps[r.uid]&&ps[r.uid].name)||'',pname(r.p1),pname(r.p2),r.mode,r.members,r.note]));try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));$('csvMsg').textContent='Copied '+regs.length+' rows'}catch(e){$('csvMsg').textContent='Copy blocked by the browser'}}}
 function fill(r){$('rTeam').value=r.team||'';$('rMembers').value=r.members||'';$('rP1').value=r.p1||'';$('rP2').value=r.p2||'';$('rMode').value=r.mode||'P';$('rNote').value=r.note||'';$('rDel').hidden=false;$('rSave').textContent='Update registration'}
 let filled=false;
-const LOCAL=typeof window.claude==='undefined'||!window.claude||typeof window.claude.use!=='function';
-const LK='cep-regs-v1';
-const lget=()=>{try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return []}};
-const lput=a=>{try{localStorage.setItem(LK,JSON.stringify(a));return true}catch(e){return false}};
-if(LOCAL){
-  isOwner=true;me='local';regs=lget();
-  $('regnote').textContent='This copy keeps registrations in this browser only, so use it on the coordinator\'s computer or ask teams to send the downloaded CSV. Saving with an existing team name updates that team.';
-  $('ownerbox').hidden=false;$('regs').rows[0].cells[1].textContent='Saved on';
-  const dl=document.createElement('button');dl.className='btn2';dl.textContent='Download CSV';dl.style.marginLeft='8px';$('csv').after(dl);
-  dl.onclick=()=>{const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';const rows=[['Team','First choice','Second choice','Mode','Members','Note']].concat(regs.map(r=>[r.team,pname(r.p1),pname(r.p2),r.mode,r.members,r.note]));
-    const b=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cep-registrations.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-  user={profiles:async()=>({})};
-  counts();list();
-  $('rf').onsubmit=e=>{e.preventDefault();
-    const r={uid:'',team:$('rTeam').value.trim(),members:$('rMembers').value.trim(),p1:$('rP1').value,p2:$('rP2').value,mode:$('rMode').value,note:$('rNote').value.trim(),at:Date.now()};
-    if(!r.team||!r.p1){$('rMsg').textContent='Team name and first choice are needed.';return}
-    if(r.p1===r.p2){$('rMsg').textContent='Choose two different projects.';return}
-    r.uid='t-'+r.team.toLowerCase();
-    regs=regs.filter(x=>x.uid!==r.uid).concat([r]);
-    $('rMsg').textContent=lput(regs)?'Saved: '+r.team+' → '+pname(r.p1):'Not saved: this browser blocks local storage.';
-    counts();list();$('rf').reset()};
-  $('rDel').hidden=false;$('rDel').textContent='Withdraw team named above';
-  $('rDel').onclick=()=>{const id='t-'+$('rTeam').value.trim().toLowerCase();const n=regs.length;regs=regs.filter(x=>x.uid!==id);lput(regs);counts();list();$('rMsg').textContent=n>regs.length?'Removed.':'No team with that name.'};
-} else
 (async()=>{
-  const tmo=setTimeout(()=>{if(!db)$('regnote').textContent='Registration is not available in this view. Open the page on claude.ai while signed in.'},10000);
+  const tmo=setTimeout(()=>{if(!db)$('regnote').textContent='Sign in (top right) to register your team.'},10000);
   try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
   clearTimeout(tmo);
-  if(!db||!user){$('regnote').textContent='Registration needs you to be signed in to Claude. You can still browse every project.';$('rSave').disabled=true;counts();return}
+  if(!db||!user){$('regnote').textContent='Sign in (top right) to register. You can still browse every project.';$('rSave').disabled=true;counts();return}
   try{me=await user.id();isOwner=!!(await user.isOwner())}catch(e){}
   $('regnote').textContent='One registration per person; the team lead registers for the team. You can update or withdraw until mentors finalise allocations.';
   if(isOwner)$('ownerbox').hidden=false;
-  db.collection('interest').onSnapshot(s=>{regs=s.docs.map(d=>Object.assign({uid:d.id},d.data()));counts();list();
+  db.collection('interest').onSnapshot(s=>{regs=s.docs.map(d=>Object.assign({uid:d.id},d.data()));counts();list();renderWS();
     const mine=regs.find(r=>r.uid===me);if(mine&&!filled&&!s.metadata?.fromCache){fill(mine);filled=true}},
     e=>{$('rMsg').textContent='Could not load registrations.'});
 })();
-if(!LOCAL)$('rf').onsubmit=async e=>{e.preventDefault();if(!db||!me)return;
+$('rf').onsubmit=async e=>{e.preventDefault();if(!db||!me)return;
   const r={team:$('rTeam').value.trim(),members:$('rMembers').value.trim(),p1:$('rP1').value,p2:$('rP2').value,mode:$('rMode').value,note:$('rNote').value.trim(),at:Date.now()};
   if(!r.team||!r.p1){$('rMsg').textContent='Team name and first choice are needed.';return}
   if(r.p1===r.p2){$('rMsg').textContent='Choose two different projects.';return}
   $('rSave').disabled=true;$('rMsg').textContent='Saving…';
   try{await db.doc('interest/'+me).set(r);filled=true;$('rDel').hidden=false;$('rSave').textContent='Update registration';$('rMsg').textContent='Saved: '+r.team+' → '+pname(r.p1)}
-  catch(err){$('rMsg').textContent='Not saved: you may only have view access. Ask the page owner for interact access.'}
+  catch(err){$('rMsg').textContent='Not saved: sign in again or check your connection.'}
   $('rSave').disabled=false};
-if(!LOCAL)$('rDel').onclick=async()=>{if(!db||!me)return;try{await db.doc('interest/'+me).delete();$('rf').reset();$('rDel').hidden=true;$('rSave').textContent='Save registration';$('rMsg').textContent='Registration withdrawn.'}catch(e){$('rMsg').textContent='Could not withdraw.'}};
+$('rDel').onclick=async()=>{if(!db||!me)return;try{await db.doc('interest/'+me).delete();$('rf').reset();$('rDel').hidden=true;$('rSave').textContent='Save registration';$('rMsg').textContent='Registration withdrawn.'}catch(e){$('rMsg').textContent='Could not withdraw.'}};
 
-if(!LOCAL)counts();cards();team();route();
+
+/* ===== project workspace ===== */
+const MS=[['M1','Problem framing and stakeholder interviews','Week 2','Problem statement, stakeholder list, interview notes'],
+['M2','Requirements and conflict matrix','Week 4','Requirements with sources and a conflict matrix with trade-offs'],
+['M3','Models and analysis','Week 7 · Review 1','Discipline models, how they couple, assumptions and first results'],
+['M4','Prototype or simulation build','Week 10','Build description with photos, CAD or repository link'],
+['M5','Verification and validation','Week 12 · Review 2','Test plan, results against predictions, gaps explained'],
+['M6','Sustainability, ethics and cost','Week 13','Codes applied, life-cycle and cost analysis, ethics review'],
+['M7','Final report and demo','Week 14 · Final review','Final report, demo video and poster']];
+const RV=[['R1','Review 1',.2],['R2','Review 2',.3],['F','Final',.5]];
+const CPO=RB.map(r=>r[1].split(',').map(x=>+x.trim()));
+let A={},WK={},RVW={},NM={},STG={},DR={};const STGT=new Set(),SM={};
+const VIEWS={workspace:'vWork','mentor-desk':'vMentor',coordinator:'vCoord'};
+const pIdx=id=>P.findIndex(p=>p.id===id);
+const nm=i=>NM[i]||'…';
+const okLink=u=>/^https:\/\//i.test(u||'');
+const dt=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'–';
+const clone=o=>JSON.parse(JSON.stringify(o||{}));
+async function names(ids){
+  const miss=[...new Set(ids)].filter(i=>i&&!(i in NM));if(!miss.length||!user)return;
+  miss.forEach(i=>NM[i]='…');
+  let ps={};try{ps=await user.profiles(miss)}catch(e){}
+  miss.forEach(i=>NM[i]=(ps&&ps[i]&&ps[i].name)||'Someone');renderWS()}
+function myTeam(){if(!me)return null;if(A[me])return me;const w=WK[me];return w&&w.team&&A[w.team]?w.team:null}
+function members(t){return [t,...Object.keys(WK).filter(u=>u!==t&&WK[u].team===t)]}
+function teamSubs(t){const o={};members(t).forEach(u=>{const s=(WK[u]||{}).subs||{};for(const k in s)if(!o[k]||s[k].at>o[k].at)o[k]=Object.assign({by:u},s[k])});return o}
+function teamLogs(t){return members(t).flatMap(u=>((WK[u]||{}).logs||[]).map(l=>Object.assign({by:u},l))).sort((a,b)=>b.at-a.at)}
+const mentorsOf=t=>(A[t]&&A[t].mentors)||[];
+function teamRev(t){
+  const out={R1:[],R2:[],F:[]},ms={};
+  mentorsOf(t).forEach(u=>{const r=((RVW[u]||{}).t||{})[t];if(!r)return;
+    RV.forEach(([k])=>{if(r[k])out[k].push(Object.assign({by:u},r[k]))});
+    const m=r.ms||{};for(const k in m)if(!ms[k]||m[k].at>ms[k].at)ms[k]=Object.assign({by:u},m[k])});
+  return {out,ms}}
+function marks(t){
+  const {out}=teamRev(t),crit=RB.map(()=>0),tot={};let w=0;
+  RV.forEach(([k,,wt])=>{const L=out[k];if(!L.length)return;
+    const avg=RB.map((r,i)=>L.reduce((a,x)=>a+(+(x.s||[])[i]||0),0)/L.length);
+    tot[k]=avg.reduce((a,b)=>a+b,0);avg.forEach((v,i)=>crit[i]+=wt*v/RB[i][2]);w+=wt});
+  if(!w)return {tot,crit:null,total:null};
+  const c=crit.map(v=>v/w);return {tot,crit:c,total:RB.reduce((a,r,i)=>a+c[i]*r[2],0)}}
+function msState(t){const s=teamSubs(t),{ms}=teamRev(t);return MS.map(([k])=>{const sub=s[k],m=ms[k];
+  if(m&&sub&&m.at>=sub.at)return {k,sub,m,st:m.st==='ok'?'ok':'rw'};return {k,sub,m,st:sub?'sub':''}})}
+async function saveWork(mut){const c=clone(WK[me]);mut(c);c.at=Date.now();await db.doc('work/'+me).set(c)}
+async function saveRev(mut){const c=clone(RVW[me]);c.t=c.t||{};mut(c);c.at=Date.now();await db.doc('reviews/'+me).set(c)}
+function keepDrafts(root){root.querySelectorAll('[id]').forEach(el=>{if(DR[el.id]!=null&&'value' in el&&!el.value)el.value=DR[el.id]})}
+function busy(root){const a=document.activeElement;return root.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
+function guarded(id,fn){const v=$(id);if(v.hidden)return;if(busy(v)){v.dataset.dirty='1';return}v.dataset.dirty='';fn();keepDrafts(v)}
+['vWork','vMentor','vCoord'].forEach(id=>{const v=$(id);v.addEventListener('input',e=>{if(e.target.id)DR[e.target.id]=e.target.value});v.addEventListener('focusout',()=>setTimeout(()=>{if(v.dataset.dirty&&!busy(v))renderWS()},0))});
+const msg=(el,t)=>{if(el)el.textContent=t};
+
+/* ---- student workspace ---- */
+function renderWork(){
+  const b=$('wBody');
+  if(!db){b.innerHTML='<p class="mut">Sign in (top right) to use the team workspace.</p>';return}
+  const t=myTeam();
+  if(!t){
+    const mine=regs.find(r=>r.uid===me),list=Object.keys(A);
+    b.innerHTML=`<div class="pane">${mine?`<p><b>${esc(mine.team)}</b> is registered and waiting for allocation by the coordinator.</p>`:'<p>You are not in a team yet. Team leads register on the Projects page; other members join their team here once it has been allocated.</p>'}
+    ${list.length?`<label for="jt" style="font-weight:600">Join an allocated team</label><div class="row" style="margin-top:6px"><select id="jt" class="f sm"><option value="">Choose your team</option>${list.map(u=>`<option value="${esc(u)}">${esc(A[u].team)} — ${esc((P[pIdx(A[u].project)]||{}).t||'')}</option>`).join('')}</select><button class="btn" id="jb">Join team</button></div><p class="msg" id="jm"></p>`:'<p class="mut">No teams have been allocated yet.</p>'}</div>`;
+    const jb=$('jb');if(jb)jb.onclick=async()=>{const v=$('jt').value;if(!v)return;try{await saveWork(c=>c.team=v);msg($('jm'),'Joined.')}catch(e){msg($('jm'),'Not saved: sign in again or check your connection.')}};
+    return}
+  const a=A[t],pi=pIdx(a.project),p=P[pi]||{t:'Project not found'},S=msState(t),done=S.filter(x=>x.st==='ok').length,subm=S.filter(x=>x.st).length,mem=members(t),reg=regs.find(r=>r.uid===t),mk=marks(t),{out}=teamRev(t);
+  names(mem.concat(mentorsOf(t)));
+  const logs=teamLogs(t);
+  b.innerHTML=`<div class="pane"><div class="row" style="justify-content:space-between"><div><div class="meta">${esc(a.team)} · ${({P:'Semester project',I:'Internship',B:'Project with internship extension'})[a.mode]||'Project'}</div><h3 style="margin:4px 0">${pi>=0?(pi+1)+'. ':''}${esc(p.t)}</h3></div>${pi>=0?`<button class="btn2" id="wOpen">Open brief</button>`:''}</div>
+   <div class="meta" style="margin-top:6px">Mentors: ${mentorsOf(t).map(nm).map(esc).join(', ')||'not assigned yet'} · Members on this page: ${mem.map(nm).map(esc).join(', ')}</div>
+   ${reg&&reg.members?`<div class="meta">Registered members: ${esc(reg.members)}</div>`:''}
+   <div class="prog" title="${done} of 7 accepted"><i style="width:${done/7*100}%"></i></div><div class="meta">${subm} of 7 milestones submitted · ${done} accepted${mk.total!=null?` · Marks so far ${mk.total.toFixed(1)} / 100`:''}</div>
+   ${t!==me?`<button class="link" id="wLeave" style="margin-top:6px">Leave this team</button>`:''}</div>
+  <div class="two"><div class="pane"><h3>Milestones</h3>${S.map((x,i)=>{const [k,ti,due,exp]=MS[i];return `<div class="ms"><div class="mk ${x.st}">${k}</div><div>
+    <div class="row" style="justify-content:space-between"><b>${ti}</b><span class="stt">${{ok:'Accepted',rw:'Rework needed',sub:'Submitted',''
+:'Due '+due}[x.st]}</span></div><div class="meta">${due} · ${exp}</div>
+    ${x.sub?`<div class="subv">${esc(x.sub.txt)}${okLink(x.sub.link)?`\n<a href="${esc(x.sub.link)}" target="_blank" rel="noopener">${esc(x.sub.link)}</a>`:''}</div><div class="meta">Submitted ${dt(x.sub.at)} by ${esc(nm(x.sub.by))}</div>`:''}
+    ${x.m?`<div class="fb ${x.m.st==='ok'?'ok':''}"><b>${x.m.st==='ok'?'Accepted':'Rework'}</b> by ${esc(nm(x.m.by))}, ${dt(x.m.at)}${x.m.c?': '+esc(x.m.c):''}</div>`:''}
+    ${x.st!=='ok'?`<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">${x.sub?'Resubmit':'Submit'} ${k}</summary>
+      <textarea class="f" id="s_${k}" rows="4" maxlength="1500" placeholder="Summary of what you are submitting" style="margin-top:6px"></textarea>
+      <input class="f" id="l_${k}" type="url" placeholder="https:// link to report, drive folder or repository" style="margin-top:6px">
+      <div class="row" style="margin-top:6px"><button class="btn" data-sub="${k}">Submit ${k}</button><span class="msg" id="m_${k}"></span></div></details>`:''}
+  </div></div>`}).join('')}</div>
+  <div><div class="pane"><h3>Logbook</h3>
+    <div class="row"><select id="lgW" class="f sm" aria-label="Week">${Array.from({length:14},(_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join('')}</select><input id="lgH" class="f sm" type="number" min="0" max="60" step="0.5" placeholder="Hours" aria-label="Hours"></div>
+    <textarea id="lgT" class="f" rows="3" maxlength="400" placeholder="What you did this week" style="margin-top:8px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="lgS">Add entry</button><span class="msg" id="lgM"></span></div>
+    <div style="margin-top:10px">${logs.length?logs.slice(0,40).map(l=>`<div class="lg"><b>Week ${+l.wk||'?'}</b> · ${esc(nm(l.by))} · ${+l.hrs||0} h<br>${esc(l.txt)}<br><small>${dt(l.at)}</small></div>`).join(''):'<p class="mut">No entries yet.</p>'}</div></div>
+  <div class="pane"><h3>Marks and feedback</h3>${RV.map(([k,lab])=>{const L=out[k];return `<div class="lg"><b>${lab}</b>: ${L.length?(mk.tot[k]).toFixed(1)+' / 100'+(L.length>1?` (average of ${L.length} mentors)`:''):'not reviewed yet'}${L.filter(x=>x.c).map(x=>`<div class="fb ok">${esc(nm(x.by))}: ${esc(x.c)}</div>`).join('')}</div>`}).join('')}
+  ${mk.total!=null?`<p style="margin-top:10px"><b>Weighted marks: ${mk.total.toFixed(1)} / 100</b></p>`:''}</div></div></div>`;
+  const o=$('wOpen');if(o)o.onclick=()=>openP(pi);
+  const lv=$('wLeave');if(lv)lv.onclick=async()=>{try{await saveWork(c=>{delete c.team})}catch(e){}};
+  b.querySelectorAll('[data-sub]').forEach(bt=>bt.onclick=async()=>{const k=bt.dataset.sub,tx=$('s_'+k).value.trim(),ln=$('l_'+k).value.trim();
+    if(!tx){msg($('m_'+k),'Add a summary.');return}if(ln&&!okLink(ln)){msg($('m_'+k),'Links must start with https://');return}
+    bt.disabled=true;msg($('m_'+k),'Saving…');
+    try{await saveWork(c=>{if(t!==me)c.team=t;c.subs=c.subs||{};c.subs[k]={txt:tx,link:ln,at:Date.now()}});delete DR['s_'+k];delete DR['l_'+k];msg($('m_'+k),'Submitted.')}
+    catch(e){msg($('m_'+k),'Not saved: sign in again or check your connection.');bt.disabled=false}});
+  $('lgS').onclick=async()=>{const tx=$('lgT').value.trim();if(!tx){msg($('lgM'),'Write what you did.');return}
+    try{await saveWork(c=>{if(t!==me)c.team=t;c.logs=(c.logs||[]).concat([{wk:+$('lgW').value,hrs:+$('lgH').value||0,txt:tx,at:Date.now()}]).slice(-60)});delete DR.lgT;delete DR.lgH;msg($('lgM'),'Added.')}
+    catch(e){msg($('lgM'),'Not saved: sign in again or check your connection.')}};
+}
+
+/* ---- mentor desk ---- */
+function renderMentor(){
+  const b=$('mBody');
+  if(!db){b.innerHTML='<p class="mut">Sign in as a faculty mentor (top right) to use the mentor desk.</p>';return}
+  const T=Object.keys(A).filter(t=>mentorsOf(t).includes(me));
+  if(!T.length){b.innerHTML=`<div class="pane"><p>You are not assigned as a mentor to any team yet.${isOwner?' As coordinator, add yourself as a mentor to a team on the Coordinator page to review it.':''}</p></div>`;return}
+  names(T.flatMap(t=>members(t)));
+  b.innerHTML=T.map(t=>{const a=A[t],pi=pIdx(a.project),S=msState(t),mine=(((RVW[me]||{}).t||{})[t])||{},mk=marks(t);
+    return `<details class="tm" data-t="${esc(t)}"><summary>${esc(a.team)} — ${pi>=0?(pi+1)+'. '+esc(P[pi].t):''} <span class="meta">· ${S.filter(x=>x.st==='sub').length} waiting · ${S.filter(x=>x.st==='ok').length}/7 accepted${mk.total!=null?' · '+mk.total.toFixed(1)+'/100':''}</span></summary><div>
+    <p class="meta">Members: ${members(t).map(nm).map(esc).join(', ')}</p>
+    <h3>Milestones</h3>${S.map((x,i)=>`<div class="ms"><div class="mk ${x.st}">${MS[i][0]}</div><div><b>${MS[i][1]}</b> <span class="meta">${MS[i][2]}</span>
+      ${x.sub?`<div class="subv">${esc(x.sub.txt)}${okLink(x.sub.link)?`\n<a href="${esc(x.sub.link)}" target="_blank" rel="noopener">${esc(x.sub.link)}</a>`:''}</div><div class="meta">Submitted ${dt(x.sub.at)} by ${esc(nm(x.sub.by))}</div>
+      ${x.m?`<div class="fb ${x.m.st==='ok'?'ok':''}">${x.m.st==='ok'?'Accepted':'Rework'} by ${esc(nm(x.m.by))}${x.m.c?': '+esc(x.m.c):''}</div>`:''}
+      <div class="row" style="margin-top:6px"><input class="f sm" id="mc_${esc(t)}_${MS[i][0]}" maxlength="300" placeholder="Comment to the team"><button class="btn2" data-ms="${MS[i][0]}" data-st="ok">Accept</button><button class="btn2" data-ms="${MS[i][0]}" data-st="rw">Return for rework</button></div>`:'<div class="meta">Not submitted yet.</div>'}</div></div>`).join('')}
+    <h3 style="margin-top:16px">Rubric scores</h3>
+    <div class="row"><select class="f sm" data-rv>${RV.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><span class="meta">Your saved scores load when you change the review.</span></div>
+    <div data-crit>${RB.map((r,i)=>`<div class="crit"><label for="c_${esc(t)}_${i}">${r[0]} <span class="meta">PO ${r[1]} · max ${r[2]}</span></label><input class="f" id="c_${esc(t)}_${i}" type="number" min="0" max="${r[2]}" step="0.5"></div>`).join('')}</div>
+    <textarea class="f" data-cm rows="2" maxlength="600" placeholder="Overall feedback to the team" style="margin-top:8px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" data-save>Save scores</button><span class="msg" data-msg>${esc(MMSG[t]||'')}</span></div>
+    </div></details>`}).join('');
+  b.querySelectorAll('details.tm').forEach(d=>{const t=d.dataset.t,mine=(((RVW[me]||{}).t||{})[t])||{},sel=d.querySelector('[data-rv]');
+    if(OPEN.has(t))d.open=true;d.ontoggle=()=>{d.open?OPEN.add(t):OPEN.delete(t)};
+    const load=()=>{const r=mine[sel.value]||{};RB.forEach((_,i)=>{$('c_'+t+'_'+i).value=r.s&&r.s[i]!=null?r.s[i]:''});d.querySelector('[data-cm]').value=r.c||''};
+    if(RSEL[t])sel.value=RSEL[t];load();sel.onchange=()=>{RSEL[t]=sel.value;load()};
+    d.querySelectorAll('[data-ms]').forEach(bt=>bt.onclick=async()=>{const k=bt.dataset.ms,c=$('mc_'+t+'_'+k).value.trim();bt.disabled=true;
+      try{await saveRev(x=>{x.t[t]=x.t[t]||{};x.t[t].ms=x.t[t].ms||{};x.t[t].ms[k]={st:bt.dataset.st,c,at:Date.now()}});delete DR['mc_'+t+'_'+k]}catch(e){bt.disabled=false;alertIn(d,'Not saved: sign in again or check your connection.')}});
+    d.querySelector('[data-save]').onclick=async()=>{const s=RB.map((r,i)=>{const v=$('c_'+t+'_'+i).value;return v===''?null:Math.max(0,Math.min(r[2],+v))});
+      if(s.some(v=>v==null)){alertIn(d,'Enter a score for every criterion.');return}
+      const c=d.querySelector('[data-cm]').value.trim(),k=sel.value;
+      try{await saveRev(x=>{x.t[t]=x.t[t]||{};x.t[t][k]={s,c,at:Date.now()}});alertIn(d,'Saved '+RV.find(r=>r[0]===k)[1]+': '+s.reduce((a,b)=>a+b,0)+' / 100')}catch(e){alertIn(d,'Not saved: sign in again or check your connection.')}}});
+}
+const OPEN=new Set(),RSEL={};
+const MMSG={};
+function alertIn(d,t){const k=d.dataset.t;MMSG[k]=t;const m=document.querySelector('details.tm[data-t="'+CSS.escape(k)+'"] [data-msg]');if(m)m.textContent=t}
+
+/* ---- coordinator ---- */
+function renderCoord(){
+  if(!isOwner)return;
+  const cap=+$('cap').value||3;
+  names(regs.map(r=>r.uid).concat(Object.values(A).flatMap(a=>a.mentors||[])));
+  $('cAlloc').innerHTML=regs.length?`<div class="scroll"><table class="rub stack"><thead><tr><th>Team</th><th>Choices</th><th>Allocated project</th><th>Mentors</th><th></th></tr></thead><tbody>${regs.map(r=>{const a=A[r.uid],st=STG[r.uid]||(STG[r.uid]=(a&&a.mentors||[]).slice());
+    return `<tr><td><b>${esc(r.team)}</b><br><span class="meta">${esc(nm(r.uid))}</span></td><td class="meta">1st: ${esc(pname(r.p1))}<br>2nd: ${esc(pname(r.p2))||'–'}${a?'':'<br><b>Not allocated yet</b>'}</td>
+    <td><select class="f" id="ap_${esc(r.uid)}"><option value="">Remove allocation</option>${P.map((p,i)=>`<option value="${p.id}" ${(a?a.project:r.p1)===p.id?'selected':''}>${i+1}. ${esc(p.t)}</option>`).join('')}</select></td>
+    <td><div>${st.map(m=>`<span class="pill">${esc(nm(m))}<button data-rm="${esc(r.uid)}" data-m="${esc(m)}" aria-label="Remove mentor">×</button></span>`).join('')}</div><input class="f" id="ms_${esc(r.uid)}" placeholder="Search faculty by name" autocomplete="off" style="margin-top:4px"><div class="hits" id="mh_${esc(r.uid)}"></div></td>
+    <td><button class="btn" data-sv="${esc(r.uid)}">Save</button><div class="msg" id="sm_${esc(r.uid)}">${esc(SM[r.uid]||'')}</div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No teams have registered yet.</p>';
+  const ca=$('cAlloc');
+  ca.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const u=b.dataset.rm;STGT.add(u);STG[u]=STG[u].filter(x=>x!==b.dataset.m);renderCoord()});
+  ca.querySelectorAll('input[id^="ms_"]').forEach(inp=>{const u=inp.id.slice(3);let tm;
+    const go=async()=>{let hs=[];try{hs=await user.search(inp.value.trim())}catch(e){}const box=$('mh_'+u);if(!box)return;box.innerHTML='';
+      (hs||[]).slice(0,6).forEach(h=>{const bt=document.createElement('button');bt.type='button';bt.textContent=h.name||'Unnamed';bt.onclick=()=>{NM[h.id]=h.name||'Someone';STGT.add(u);STG[u]=[...new Set((STG[u]||[]).concat([h.id]))];delete DR[inp.id];renderCoord()};box.appendChild(bt)})};
+    inp.onfocus=go;inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(go,250)}});
+  ca.querySelectorAll('[data-sv]').forEach(b=>b.onclick=async()=>{const u=b.dataset.sv,r=regs.find(x=>x.uid===u),pv=$('ap_'+u).value;b.disabled=true;
+    try{if(!pv){await db.doc('alloc/'+u).delete();SM[u]='Unallocated';msg($('sm_'+u),SM[u])}else{await db.doc('alloc/'+u).set({team:r.team,project:pv,mode:r.mode||'P',mentors:STG[u]||[],at:Date.now()});STGT.delete(u);SM[u]='Saved';msg($('sm_'+u),SM[u])}}
+    catch(e){SM[u]='Not saved';msg($('sm_'+u),SM[u])}b.disabled=false});
+  /* progress */
+  const T=Object.keys(A);
+  const rows=T.map(t=>{const S=msState(t),mk=marks(t),last=Math.max(0,...members(t).map(u=>(WK[u]||{}).at||0));return {t,a:A[t],S,mk,last}});
+  const rev=rows.filter(x=>x.mk.total!=null);
+  $('cK').innerHTML=`<div><b>${regs.length}</b><span>teams registered</span></div><div><b>${T.length}</b><span>allocated</span></div><div><b>${rows.reduce((a,x)=>a+x.S.filter(s=>s.st==='sub').length,0)}</b><span>milestones awaiting review</span></div><div><b>${rev.length?(rev.reduce((a,x)=>a+x.mk.total,0)/rev.length).toFixed(1):'–'}</b><span>average marks /100</span></div>`;
+  const tb=$('cTab').tBodies[0];tb.innerHTML='';
+  rows.forEach(x=>{const tr=tb.insertRow(),pi=pIdx(x.a.project);
+    [x.a.team,pi>=0?(pi+1)+'. '+P[pi].t:'',(x.a.mentors||[]).map(nm).join(', ')||'–',`${x.S.filter(s=>s.st).length} sub · ${x.S.filter(s=>s.st==='ok').length} ok`,dt(x.last),...RV.map(([k])=>x.mk.tot[k]!=null?x.mk.tot[k].toFixed(1):'–'),x.mk.total!=null?x.mk.total.toFixed(1):'–'].forEach(v=>{tr.insertCell().textContent=v})});
+  if(!rows.length)tb.innerHTML='<tr><td colspan="9" class="mut">No teams allocated yet.</td></tr>';
+  $('cCsv').onclick=async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const head=['Team','Project','Mentors','Milestones accepted',...RV.map(r=>r[1]),'Weighted /100',...RB.map(r=>r[0]+' %'),...PO.map((_,i)=>'PO'+(i+1)+' %')];
+    const body=rows.map(x=>{const pi=pIdx(x.a.project),c=x.mk.crit;return [x.a.team,pi>=0?P[pi].t:'',(x.a.mentors||[]).map(nm).join('; '),x.S.filter(s=>s.st==='ok').length,...RV.map(([k])=>x.mk.tot[k]!=null?x.mk.tot[k].toFixed(1):''),x.mk.total!=null?x.mk.total.toFixed(1):'',...RB.map((_,i)=>c?(c[i]*100).toFixed(1):''),...PO.map((_,p)=>{const v=poOf(c,p+1);return v==null?'':(v*100).toFixed(1)})]});
+    try{await navigator.clipboard.writeText([head].concat(body).map(r=>r.map(q).join(',')).join('\n'));msg($('cCsvM'),'Copied '+rows.length+' teams')}catch(e){msg($('cCsvM'),'Copy blocked by the browser')}};
+  /* PO attainment */
+  $('cPO').innerHTML=rev.length?PO.map(([ti],p)=>{const v=rev.map(x=>poOf(x.mk.crit,p+1)).filter(x=>x!=null);if(!v.length)return '';const av=v.reduce((a,b)=>a+b,0)/v.length,ok=v.filter(x=>x>=.6).length/v.length;
+    return `<div class="att"><span><b>PO${p+1}</b> ${esc(ti)}</span><div class="bb"><i style="width:${av*100}%"></i><s></s></div><span>${(av*100).toFixed(0)}% · ${(ok*100).toFixed(0)}% ≥60</span></div>`}).join('')+`<p class="meta">Based on ${rev.length} reviewed team${rev.length>1?'s':''}.</p>`:'<p class="mut">Attainment appears once mentors have scored at least one review.</p>';
+}
+function poOf(c,p){if(!c)return null;const ix=CPO.map((ps,i)=>ps.includes(p)?i:-1).filter(i=>i>=0);if(!ix.length)return null;return ix.reduce((a,i)=>a+c[i],0)/ix.length}
+$('auto').onclick=async()=>{const cap=+$('cap').value||3,cnt={};Object.values(A).forEach(a=>cnt[a.project]=(cnt[a.project]||0)+1);let n=0,skip=0;
+  for(const r of regs){if(A[r.uid])continue;const pick=[r.p1,r.p2].find(p=>p&&(cnt[p]||0)<cap);if(!pick){skip++;continue}cnt[pick]=(cnt[pick]||0)+1;
+    try{await db.doc('alloc/'+r.uid).set({team:r.team,project:pick,mode:r.mode||'P',mentors:STG[r.uid]||[],at:Date.now()});n++}catch(e){skip++}}
+  msg($('autoMsg'),`Allocated ${n} team${n===1?'':'s'}${skip?`; ${skip} need a manual choice`:''}.`)};
+
+/* ---- views ---- */
+function renderWS(){guarded('vWork',renderWork);guarded('vMentor',renderMentor);guarded('vCoord',renderCoord);tabs()}
+function tabs(){
+  const mentor=Object.values(A).some(a=>(a.mentors||[]).includes(me));
+  $('tMentor').hidden=!(mentor||isOwner);$('tCoord').hidden=!isOwner;
+  const h=location.hash.slice(1),cur=VIEWS[h]?h:(h==='register'?'register':'projects');
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href').slice(1)===cur?'page':'false'))}
+function showView(){
+  const h=location.hash.slice(1),v=VIEWS[h];
+  $('vProjects').hidden=!!v;Object.values(VIEWS).forEach(id=>$(id).hidden=id!==v);
+  if(v){window.scrollTo(0,0);renderWS()}else if(h==='projects')window.scrollTo(0,0);
+  tabs()}
+window.addEventListener('hashchange',showView);
+(async()=>{
+  let d=null,u=null;try{[d,u]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
+  if(!d||!u){renderWS();return}
+  db=d;user=u;try{me=await user.id();isOwner=!!(await user.isOwner())}catch(e){}
+  db.collection('alloc').onSnapshot(s=>{A={};s.docs.forEach(x=>A[x.id]=x.data());renderWS()},()=>{});
+  db.collection('work').onSnapshot(s=>{WK={};s.docs.forEach(x=>WK[x.id]=x.data());renderWS()},()=>{});
+  db.collection('reviews').onSnapshot(s=>{RVW={};s.docs.forEach(x=>RVW[x.id]=x.data());renderWS()},()=>{});
+  renderWS();
+})();
+
+cards();team();counts();route();showView();
 }
 </script>
 </body>
